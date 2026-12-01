@@ -60,6 +60,8 @@
   // user-entered turn. This overlay is independent of 1962–1996 backcasts.
   const originalForward=model.forwardWatch||null;
   const expandedForward=advanced?.forwardTransfer||null;
+  const originalAll=model.fullChartGuesses||null;
+  const expandedAll=advanced?.fullChartGuesses||null;
   let showForward=true,forwardEngine="both",forwardFilter="core";
   function activeBackcast(){
     if(backcastEngine==="expanded"&&advanced)return {candidates:advanced.pastSuggestions};
@@ -125,56 +127,98 @@
     return type===forwardFilter;
   }
   function forwardCandidates(){
-    const lastManual=forwardManualAnchor();
     const items=[];
-    if(forwardEngine!=="expanded"&&originalForward)
-      for(const item of originalForward.candidates||[])
+    const previous=originalAll||originalForward;
+    const newer=expandedAll||expandedForward;
+    if(forwardEngine!=="expanded"&&previous)
+      for(const item of previous.candidates||[])
         items.push({...item,source:"original",denom:item.outOf||8});
-    if(forwardEngine!=="original"&&expandedForward)
-      for(const item of expandedForward.candidates||[])
+    if(forwardEngine!=="original"&&newer)
+      for(const item of newer.candidates||[])
         items.push({...item,source:"expanded",denom:item.top||7});
     const byTime=new Map();
     for(const p of items){
-      // Never display already manually labeled candles, calendar futures,
-      // or training-era matches from before the most recent submitted label.
-      if(p.date<=lastManual||p.date>lastDate||!byDate.has(p.date)||
-        !forwardAllowed(p.code))continue;
+      // A marker is based ONLY on genuine completed SPX daily candles.
+      // Unlike the former post-label-only view, include 1962–latest,
+      // including the years with the user's own manually placed labels.
+      if(p.date>lastDate||!byDate.has(p.date)||!forwardAllowed(p.code))continue;
       const prior=byTime.get(p.date);
+      const vote={engine:p.source,votes:p.votes,denom:p.denom,code:p.code};
       if(!prior){
-        byTime.set(p.date,{...p,sources:[{engine:p.source,votes:p.votes,denom:p.denom}]});
-        continue;
-      }
-      // Two models voting for the same type on the same date are ONE
-      // suggested event. Different classes on a date likewise remain one
-      // tentative event, with higher normalized rule agreement preferred.
-      if(prior.code===p.code){
-        prior.sources.push({engine:p.source,votes:p.votes,denom:p.denom});
+        byTime.set(p.date,{...p,sources:[vote]});
+      }else if(prior.code===p.code){
+        prior.sources.push(vote);
       }else{
+        // One circle per date; the higher normalized vote agreement gets
+        // the displayed position, but retain the competing vote in the
+        // research comparison metadata.
         const a=prior.votes/prior.denom,b=p.votes/p.denom;
-        if(b>a||(b===a&&p.source==="expanded"&&prior.source!=="expanded")){
-          byTime.set(p.date,{...p,sources:[{engine:p.source,votes:p.votes,denom:p.denom}]});
-        }
+        const votes=[...prior.sources,vote];
+        if(b>a||(b===a&&p.source==="expanded"&&prior.source!=="expanded"))
+          byTime.set(p.date,{...p,sources:votes});
+        else prior.sources=votes;
       }
     }
     return [...byTime.values()].sort((a,b)=>a.date.localeCompare(b.date));
   }
   function forwardStatus(){
     const target=get("candle-forward-status");
+    const guesses=forwardCandidates();
     if(!target)return;
-    const anchor=forwardManualAnchor();
-    const messages=forwardCandidates().map(p=>{
-      const who=p.sources.map(x=>(x.engine==="expanded"?"Expanded":"Original")+
-        " "+x.votes+"/"+x.denom).join(" + ");
-      return p.date+" "+p.code+"? ("+who+")";
-    });
-    const availability=(!originalForward&&!expandedForward)
-      ?"The updated pre-1997 ruleset report has not loaded yet. " :"";
-    target.textContent=availability+
-      "Latest manual turning point: "+anchor+
-      " · SPX data through "+lastDate+
-      " · "+(showForward?"Showing ":"Hidden · ")+messages.length+
-      " unconfirmed post-label guesses"+(messages.length?": "+messages.join(" · "):". No matches at the selected thresholds.")+
-      " · Signals are on completed candles; possible turns are 1–3 trading sessions later, not established highs/lows.";
+    const countPeriods={
+      pre:guesses.filter(p=>p.date<"1997-01-01").length,
+      trained:guesses.filter(p=>p.date>="1997-01-01"&&p.date<"2019-01-01").length,
+      test:guesses.filter(p=>p.date>="2019-01-01").length
+    };
+    const allAvailable=!!(originalAll||expandedAll);
+    target.textContent=
+      (allAvailable?"":"Research update still loading; showing available partial data. ")+
+      "Model guesses: "+(showForward?"On":"Off")+
+      " · "+guesses.length+" candidate candle dates across the chart "+
+      "("+countPeriods.pre+" before 1997 · "+countPeriods.trained+
+      " in 1997–2018 training/validation · "+countPeriods.test+
+      " since 2019). Source OHLC through "+lastDate+
+      ". Latest manual turning point: "+forwardManualAnchor()+
+      ". Question-mark circles are pattern precursors, NOT confirmed price highs/lows.";
+    compareGuesses(guesses);
+  }
+  function compareGuesses(guesses){
+    const panel=get("candle-all-compare");
+    if(!panel)return;
+    panel.replaceChildren();
+    const dates=new Map(full.map((b,i)=>[b.time,i]));
+    const table=node("table","candle-pattern-table");
+    const header=node("thead",""),heading=node("tr","");
+    ["Type","Your labeled turns","Model matches 1–3 sessions BEFORE",
+     "Model matches within ±10 sessions","Guess dates"].forEach(h=>
+       heading.appendChild(node("th","",h)));
+    header.appendChild(heading);table.appendChild(header);
+    const body=node("tbody","");
+    const visible=forwardFilter==="all"?["dH","dL","JH","JL","RH","RL"]:
+      forwardFilter==="core"?["dH","dL","JH","JL"]:[forwardFilter];
+    for(const type of visible){
+      const manual=[...permanent].filter(([date,code])=>code===type&&dates.has(date));
+      const predicted=guesses.filter(g=>g.code===type&&dates.has(g.date));
+      const indices=predicted.map(g=>dates.get(g.date));
+      const exactWindow=manual.filter(([date])=>indices.some(i=>{
+        const lag=dates.get(date)-i;return lag>=1&&lag<=3;
+      })).length;
+      const neighborhood=manual.filter(([date])=>indices.some(i=>
+        Math.abs(dates.get(date)-i)<=10)).length;
+      const row=node("tr","");
+      for(const cell of [type,String(manual.length),
+        exactWindow+"/"+manual.length,neighborhood+"/"+manual.length,
+        String(predicted.length)])
+        row.appendChild(node("td","",cell));
+      body.appendChild(row);
+    }
+    table.appendChild(body);panel.appendChild(table);
+    panel.appendChild(node("p","candle-explorer-note",
+      "A model match uses the SAME category as your manual label. "+
+      "The first comparison requires the model to appear one to three "+
+      "trading sessions before the label. The second is within ±10 sessions. "+
+      "Pre-1997 has no manual examples; 1997–2018 includes in-sample rules. "+
+      "These are retrospective descriptive matches, NOT independently validated forecasts."));
   }
   function forwardFocus(){
     const anchor=forwardManualAnchor();
@@ -234,7 +278,7 @@
     }
     // Optional 1962–1996 backward transfer. Circles marked "?"
     // distinguish guesses from the user's confirmed high/low arrows.
-    if(showBackcast&&activeBackcast()){
+    if(showBackcast&&!showForward&&activeBackcast()){
       for(const suggestion of activeBackcast().candidates){
         if(!backcastAllowed(suggestion.code)||!byDate.has(suggestion.date)||
           uniqueByDay.has(suggestion.date))continue;
@@ -246,9 +290,9 @@
         });
       }
     }
-    // Same historical "?" rule-consensus logic applied FORWARD from the
-    // final manually identified turn. Confirmed arrows and personal stars
-    // always take priority. Model sources are merged to one circle/date.
+    // ALL-ERA pattern-rule consensus, from 1962 to the latest completed bar.
+    // Confirmed user arrows and personal stars take priority. Guesses on
+    // those exact dates appear in the comparison totals, not as doubles.
     if(showForward){
       for(const suggestion of forwardCandidates()){
         if(uniqueByDay.has(suggestion.date))continue;
@@ -498,7 +542,7 @@
     showForward=!showForward;
     event.currentTarget.classList.toggle("active",showForward);
     event.currentTarget.setAttribute("aria-pressed",String(showForward));
-    event.currentTarget.textContent="Post-label model guesses: "+(showForward?"On":"Off");
+    event.currentTarget.textContent="All-date model guesses: "+(showForward?"On":"Off");
     plotMarkers();
   });
   forwardEngineSelect?.addEventListener("change",event=>{
