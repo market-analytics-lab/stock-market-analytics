@@ -50,6 +50,21 @@ assert.deepEqual(JSON.parse(JSON.stringify(originalForward.counts)),
     code,originalForward.candidates.filter(x=>x.code===code).length
   ])));
 
+const allOriginal=report.fullChartGuesses;
+assert.equal(allOriginal.sameRulesAsPre1997,true);
+assert.equal(allOriginal.sections.before1997,report.historicalBackcast.candidates.length);
+assert.equal(allOriginal.sections.afterLastLabel,originalForward.candidates.length);
+assert(allOriginal.sections.years1997ThroughLastLabel>50);
+assert.equal(allOriginal.candidates.length,
+  Object.values(allOriginal.sections).reduce((sum,n)=>sum+n,0));
+assert.deepEqual(JSON.parse(JSON.stringify(allOriginal.candidates.filter(p=>p.date<"1997-01-01"))),
+  JSON.parse(JSON.stringify(report.historicalBackcast.candidates)));
+assert.deepEqual(JSON.parse(JSON.stringify(allOriginal.candidates.filter(p=>p.date>labels.latest.date))),
+  JSON.parse(JSON.stringify(originalForward.candidates)));
+assert.equal(new Set(allOriginal.candidates.map(p=>p.date)).size,
+  allOriginal.candidates.length);
+assert(allOriginal.candidates.every(p=>dates.has(p.date)&&p.votes<=p.outOf));
+
 assert.equal(report.historicalBackcast.noNewTrainingLabels,true);
 assert.equal(report.historicalBackcast.sourceRulesFrom,"1997–2018 labeled-data discovery");
 assert(report.historicalBackcast.candidates.length>20);
