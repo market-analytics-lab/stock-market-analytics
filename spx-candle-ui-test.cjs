@@ -39,7 +39,8 @@ for(const id of [
   "candle-expanded-recent-count","candle-latest-jl",
   "candle-expanded-summary","candle-expanded-table",
   "candle-forward-toggle","candle-forward-engine",
-  "candle-forward-filter","candle-forward-focus","candle-forward-status"
+  "candle-forward-filter","candle-forward-focus","candle-forward-status",
+  "candle-all-compare"
 ])element(id);
 const targets=["dH","dL","JH","JL","RH","RL"].map(code=>{
   const node=element("target-"+code);
@@ -121,45 +122,61 @@ const get=id=>elements.get(id);
 unique();
 const originalPost=ctx.window.SPX_CANDLE_PATTERNS.forwardWatch;
 const expandedPost=ctx.window.SPX_CANDLE_PATTERNS.advanced.forwardTransfer;
+const originalAll=ctx.window.SPX_CANDLE_PATTERNS.fullChartGuesses;
+const expandedAll=ctx.window.SPX_CANDLE_PATTERNS.advanced.fullChartGuesses;
+assert(originalAll&&expandedAll,"Both entire-history model research archives must load");
+assert.equal(originalAll.sameRulesAsPre1997,true);
+assert.equal(expandedAll.sameRulesAsPre1997,true);
+assert.equal(originalAll.sections.before1997,
+  ctx.window.SPX_CANDLE_PATTERNS.historicalBackcast.candidates.length);
+assert.equal(expandedAll.sections.before1997,
+  ctx.window.SPX_CANDLE_PATTERNS.advanced.pastSuggestions.length);
+assert.equal(originalAll.sections.afterLastLabel,originalPost.candidates.length);
+assert.equal(expandedAll.sections.afterLastLabel,expandedPost.candidates.length);
+assert(originalAll.sections.years1997ThroughLastLabel>50);
+assert(expandedAll.sections.years1997ThroughLastLabel>20);
 assert.equal(originalPost.lastManualDate,ctx.window.SPX_TURNING.latest.date);
 assert.equal(expandedPost.lastManualDate,ctx.window.SPX_TURNING.latest.date);
-assert.equal(originalPost.lastManualDate,"2026-10-06");
 const lastTurn=ctx.window.SPX_TURNING.latest.date;
-const postCandidates=[...originalPost.candidates,...expandedPost.candidates];
-const postDates=new Set(postCandidates.filter(x=>x.date>lastTurn&&
-  ["dH","dL","JH","JL"].includes(x.code)).map(x=>x.date));
-assert(postDates.size>=1,"Forward historical models must report a tested recent guess");
 const forwardToggle=elements.get("candle-forward-toggle");
-const postMarkers=()=>currentMarkers.filter(x=>x.time>lastTurn&&x.text.endsWith("?"));
-assert.equal(postMarkers().length,postDates.size,"Combined historical rules must display one candidate marker per day");
-assert(postMarkers().every(x=>postDates.has(x.time)&&x.shape==="circle"));
-assert.equal(new Set(postMarkers().map(x=>x.time)).size,postMarkers().length);
-assert.match(elements.get("candle-forward-status").textContent,/2026-10-06/);
-assert.match(elements.get("candle-forward-status").textContent,/completed candles/i.test(
-  elements.get("candle-forward-status").textContent) ? /completed candles/ : /SPX data through/);
+const allModelMarkers=()=>currentMarkers.filter(x=>x.text.endsWith("?"));
+const core=["dH","dL","JH","JL"];
+const bothDates=new Set([...originalAll.candidates,...expandedAll.candidates]
+  .filter(x=>core.includes(x.code)).map(x=>x.date));
+const manualDateSet=new Set(ctx.window.SPX_TURNING.points.map(x=>x.date));
+manualDateSet.add("2023-01-03"); // one genuine unsubmitted annotation in harness
+const displayedExpected=[...bothDates].filter(date=>!manualDateSet.has(date)).length;
+assert.equal(allModelMarkers().length,displayedExpected,
+  "All-era view should show 1962–latest guesses except dates with confirmed user flags");
+assert(allModelMarkers().some(x=>x.time<"1997-01-01"));
+assert(allModelMarkers().some(x=>x.time>="1997-01-01"&&x.time<"2019-01-01"));
+assert(allModelMarkers().some(x=>x.time>lastTurn));
+assert(allModelMarkers().every(x=>x.shape==="circle"));
+assert.match(elements.get("candle-forward-status").textContent,/all|across the chart/i);
+assert(elements.get("candle-all-compare").children.length>0,
+  "Manual label comparison matrix should show matching rates");
+unique();
 forwardToggle.events.click({currentTarget:forwardToggle});
-assert.equal(postMarkers().length,0,"Post-label overlay must be independently hideable");
-assert.equal(forwardToggle.textContent,"Post-label model guesses: Off");
-// Engine selection must transfer EXACTLY the same historical sets,
-// not newly retrofitted lookahead labels or interpolated future dates.
+assert.equal(allModelMarkers().length,0,
+  "All-era overlay must independently switch off");
+assert.equal(forwardToggle.textContent,"All-date model guesses: Off");
+// Compare either trained rule family on all 1962–2026 dates.
 forwardToggle.events.click({currentTarget:forwardToggle});
 const source=elements.get("candle-forward-engine");
 source.value="original";source.events.change({currentTarget:source});
-assert.equal(postMarkers().length,
-  new Set(originalPost.candidates.filter(x=>x.date>lastTurn&&
-    ["dH","dL","JH","JL"].includes(x.code)).map(x=>x.date)).size);
+assert.equal(allModelMarkers().length,
+  originalAll.candidates.filter(x=>core.includes(x.code)&&!manualDateSet.has(x.date)).length);
 source.value="expanded";source.events.change({currentTarget:source});
-assert.equal(postMarkers().length,
-  new Set(expandedPost.candidates.filter(x=>x.date>lastTurn&&
-    ["dH","dL","JH","JL"].includes(x.code)).map(x=>x.date)).size);
+assert.equal(allModelMarkers().length,
+  expandedAll.candidates.filter(x=>core.includes(x.code)&&!manualDateSet.has(x.date)).length);
 const filterForward=elements.get("candle-forward-filter");
 filterForward.value="JH";filterForward.events.change({currentTarget:filterForward});
-assert(postMarkers().every(x=>x.text==="JH?"));
+assert(allModelMarkers().every(x=>x.text==="JH?"));
 filterForward.value="core";filterForward.events.change({currentTarget:filterForward});
 source.value="both";source.events.change({currentTarget:source});
-assert.equal(postMarkers().length,postDates.size);
+assert.equal(allModelMarkers().length,displayedExpected);
 forwardToggle.events.click({currentTarget:forwardToggle});
-assert.equal(postMarkers().length,0);
+assert.equal(allModelMarkers().length,0);
 assert.equal(ctx.window.SPX_TURNING.points.length,175);
 assert.equal(currentMarkers.length,176,
   "175 permanent turns plus one genuinely new local annotation");
@@ -256,14 +273,15 @@ get("candle-label-type").value="dL";
 chartClick({time:newerLocalDate});
 unique();
 assert(currentMarkers.some(m=>m.time===newerLocalDate&&m.text==="dL*"),
-  "Newer local user turn must retain its own labeled arrow");
+  "Newer user annotation has precedence on its date");
 forwardToggle.events.click({currentTarget:forwardToggle});
 unique();
-const newExpected=new Set(postCandidates.filter(p=>p.date>newerLocalDate&&
-  ["dH","dL","JH","JL"].includes(p.code)).map(p=>p.date));
-assert.equal(postMarkers().length,newExpected.size,
-  "Locally entered later manual turn must suppress earlier model guesses");
-assert(postMarkers().every(m=>m.time>newerLocalDate));
+const correctedExpected=[...bothDates].filter(date=>
+  !manualDateSet.has(date)&&date!==newerLocalDate).length;
+assert.equal(allModelMarkers().length,correctedExpected,
+  "Newer user annotation should suppress only the coinciding model marker, NOT historical guesses");
+assert(allModelMarkers().some(x=>x.time<"1997-01-01"),
+  "Marking a recent candle must not remove guesses from previous decades");
 assert.match(get("candle-forward-status").textContent,/2026-11-10/);
 forwardToggle.events.click({currentTarget:forwardToggle});
 
