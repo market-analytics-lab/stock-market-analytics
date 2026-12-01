@@ -35,6 +35,25 @@ for(const category of ["dH","dL","JH","JL"]){
     assert(leader.holdout.distinctTurns<=row.counts.holdout.labels);
   }
 }
+const expandedForward=study.forwardTransfer;
+assert.equal(expandedForward.lastManualDate,labels.latest.date);
+assert.equal(expandedForward.lastManualCode,labels.latest.code);
+assert.equal(expandedForward.asOf,archive.asOf);
+assert.equal(expandedForward.sameRulesAsPre1997,true);
+assert.equal(expandedForward.cooldownSessions,18);
+const advancedDates=new Set();
+for(const p of expandedForward.candidates){
+  assert(p.date>labels.latest.date&&p.date<=archive.asOf);
+  assert(realDates.has(p.date));
+  assert(!advancedDates.has(p.date),"No double-marked dates from expanded model");
+  advancedDates.add(p.date);
+  assert(p.votes>=expandedForward.minimumVotes[p.code]);
+  assert(p.votes<=p.top);
+}
+assert.deepEqual(JSON.parse(JSON.stringify(expandedForward.counts)),
+  Object.fromEntries(["dH","dL","JH","JL"].map(code=>[
+    code,expandedForward.candidates.filter(x=>x.code===code).length
+  ])));
 const lastLabel=labels.points.filter(p=>p.code==="JL").at(-1)?.date;
 assert.equal(study.latestJL.lastConfirmedJL,lastLabel);
 assert(study.latestJL.lastModelJLTrigger===null ||
