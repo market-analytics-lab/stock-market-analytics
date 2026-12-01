@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./chart.css">
   <link rel="stylesheet" href="./tv-chart.css?v=20261120-patterns">
-  <link rel="stylesheet" href="./spx-candle-explorer.css?v=20261201-all-era-v1">
+  <link rel="stylesheet" href="./spx-candle-explorer.css?v=20261201-year-lines-v2">
   <script src="./spx-ohlc-data.js?asof=2026-11-30" defer></script>
   <script src="./spx-history-data.js?asof=2026-11-30" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.9/dist/lightweight-charts.standalone.production.js" defer></script>
@@ -25,7 +25,7 @@
   <script src="./spx-candle-report.js?asof=2026-11-30" defer></script>
   <script src="./spx-candle-advanced-data.js?asof=2026-11-30" defer></script>
   <script src="./spx-candle-miner.js?v=20261123-expanded-v2" defer></script>
-  <script src="./spx-candle-explorer.js?v=20261201-all-era-v1" defer></script>
+  <script src="./spx-candle-explorer.js?v=20261201-year-lines-v2" defer></script>
   <script src="./spx-timing-indicators.js?v=20261201-fabian-coppock-v2" defer></script>
   <script src="./app.js" defer></script>
 </head>
@@ -199,8 +199,8 @@
           <span class="tool-name">VISIBLE RANGE</span>
           <button type="button" data-candle-range="1M" aria-pressed="false">1M</button>
           <button type="button" data-candle-range="3M" aria-pressed="false">3M</button>
-          <button type="button" class="active" data-candle-range="6M" aria-pressed="true">6M</button>
-          <button type="button" data-candle-range="1Y" aria-pressed="false">1Y</button>
+          <button type="button" data-candle-range="6M" aria-pressed="false">6M</button>
+          <button type="button" class="active" data-candle-range="1Y" aria-pressed="true">1Y</button>
           <button type="button" data-candle-range="5Y" aria-pressed="false">5Y</button>
           <button type="button" data-candle-range="10Y" aria-pressed="false">10Y</button>
           <button type="button" data-candle-range="25Y" aria-pressed="false">25Y</button>
@@ -361,6 +361,7 @@
           <div id="timing-coppock-plot" class="spx-coppock-plot" aria-label="Synchronized monthly Coppock Curve pane" role="group"></div>
         </div>
         <div id="candle-explorer-crosshair" class="candle-explorer-crosshair" aria-live="off">SPX O/H/L/C loading…</div>
+        <p class="candle-explorer-note"><strong>Year starts:</strong> dashed vertical lines labeled by year mark the first trading session of each calendar year. Select 1Y, 5Y, or a longer range to see them.</p>
         <p id="candle-historical-quality" class="candle-explorer-status">Historical OHLC quality and coverage loading…</p>
         <p class="candle-explorer-legend">
           <strong style="color:#f8a23d">dH</strong> moderate high ·
