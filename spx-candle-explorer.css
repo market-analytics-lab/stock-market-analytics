@@ -87,3 +87,10 @@
 .spx-timing-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
 .spx-timing-actions #timing-apply{border-color:var(--accent);color:var(--accent);}
 .spx-timing-actions #timing-apply:hover{background:var(--accent-bg);}
+
+/* Forward projection of the EXACT pre-1997 candle-rule overlays, not future prices. */
+.candle-forward-toolbar {border:1px solid var(--border);border-left:3px solid #b9a5f2;border-radius:7px;padding:9px 10px;margin-top:8px;background:var(--surface-2);}
+.candle-forward-toolbar select {font:inherit;font-size:11px;max-width:260px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:7px 9px;}
+.candle-forward-toolbar button.active {border-color:#b9a5f2;color:#b9a5f2;}
+.candle-forward-status {font-size:11px;line-height:1.7;color:var(--muted);margin:6px 2px 4px;overflow-wrap:anywhere;}
+@media(max-width:680px){.candle-forward-toolbar select{width:100%;max-width:none;}}
