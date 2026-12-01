@@ -330,7 +330,7 @@ console.log("Pre-1997 retrospective candle suggestions:",JSON.stringify(historic
  * human-entered permanent label. No lookahead or extrapolated future candles.
  */
 const lastManualTurn=turns.latest; // canonical chronological human label
-function originalForwardCandidates(){
+function originalRuleCandidatesBetween(afterDate,throughDate){
   const scores=[];
   const ruleLookup=new Map(candidates.map(item=>[item.id,item]));
   for(const code of codes){
@@ -338,7 +338,7 @@ function originalForwardCandidates(){
     if(best.length<MIN_VOTES[code])continue;
     const rules=best.map(x=>ruleLookup.get(x.id)).filter(Boolean);
     for(let i=warmup;i<N;i++){
-      if(daily[i].time<=lastManualTurn.date||!completeRange[i])continue;
+      if(daily[i].time<=afterDate||daily[i].time>throughDate||!completeRange[i])continue;
       let votes=0;
       for(const rule of rules)
         if(isBit(rule.a.bits,i)&&(!rule.b||isBit(rule.b.bits,i)))votes++;
@@ -372,7 +372,7 @@ const forwardWatch={
   chosenTopRulesPerType:historicalBackcast.chosenTopRulesPerType,
   minimumAgreeingRules:MIN_VOTES,signalLeadTradingDays:[1,3],
   note:"Identical rules and cooldowns as 1962–1996 historical backcast, applied only to completed daily SPX candles AFTER last manual label. Hypothetical precursor setups, not independently verified highs/lows or forecast dates.",
-  candidates:originalForwardCandidates()
+  candidates:originalRuleCandidatesBetween(lastManualTurn.date,daily.at(-1).time)
 };
 forwardWatch.counts=Object.fromEntries(codes.map(code=>[
   code,forwardWatch.candidates.filter(x=>x.code===code).length
@@ -380,18 +380,51 @@ forwardWatch.counts=Object.fromEntries(codes.map(code=>[
 console.log("Forward transfer after",lastManualTurn.date,
   JSON.stringify(forwardWatch.counts),JSON.stringify(forwardWatch.candidates));
 
+/*
+ * ALL-ERA RESEARCH VIEW: the same ORIGINAL 8-rule votes used pre-1997
+ * and post-label are now shown through the intervening 1997–manual-label
+ * period. Preserve both earlier lists byte-for-byte; identical thresholds,
+ * cooldowns, input OHLC, and deterministic conflict resolution.
+ *
+ * Training-era matches (1997–2018) are IN-SAMPLE/validation-era examples.
+ * They must never be represented as prospectively tested forecasts.
+ */
+const originalIntervening=originalRuleCandidatesBetween(
+  "1996-12-31",lastManualTurn.date
+);
+const originalFullPeriod=[...historicalBackcast.candidates,
+  ...originalIntervening,...forwardWatch.candidates].sort((a,b)=>a.date.localeCompare(b.date));
+if(new Set(originalFullPeriod.map(p=>p.date)).size!==originalFullPeriod.length)
+  throw new Error("Duplicate all-era original pattern marker date");
+const fullChartGuesses={
+  firstDate:daily[0].time,lastDate:daily.at(-1).time,
+  sameRulesAsPre1997:true,trainingPeriod:"1997–2018",
+  originalModel:true,voteThresholds:MIN_VOTES,
+  sourceRuleCount:8,signalLeadTradingDays:[1,3],
+  note:"SAME previously fitted pattern rules across all observable SPX history. Pre-1997 dates are retrospective backcasts; 1997–2018 dates overlap pattern selection (in-sample); 2019+ are later historical matches. No future bars, exact high/low certainty or causal forecasting claims.",
+  candidates:originalFullPeriod,
+  sections:{
+    before1997:historicalBackcast.candidates.length,
+    years1997ThroughLastLabel:originalIntervening.length,
+    afterLastLabel:forwardWatch.candidates.length
+  },
+  counts:Object.fromEntries(codes.map(k=>[
+    k,originalFullPeriod.filter(p=>p.code===k).length
+  ]))
+};
+
 const latestMatches=Object.fromEntries(codes.map(code=>[
   code,(summary[code].leaders||[]).slice(0,10).filter(x=>x.lastBarMatch)
     .map(x=>({id:x.id,name:x.name,train:x.train,test:x.test}))
 ]));
 const payload={
-  symbol:"SPX",version:"2026-12-01-forward-transfer-v4",asOf:long.asOf,
+  symbol:"SPX",version:"2026-12-01-all-era-v5",asOf:long.asOf,
   barCount:N,dateStart:daily[0].time,dateEnd:daily.at(-1).time,
   studyStart:TRAIN_START,splitDate:TEST_START,
   trainCount,testCount,leadSessions:forward,embargoSessions:forward,
   candidatesGenerated:candidates.length,atomicCount:atomic.length,
   labels:codes,counts:turns.counts,analysis:summary,latestMatches,signals:selectedSignals,
-  historicalBackcast,forwardWatch,
+  historicalBackcast,forwardWatch,fullChartGuesses,
   selectedEvents:codes.map(code=>({code,dates:labeled[code]})),
   excludedEarlyWicks:"OHLC flat observations excluded; study begins 1997 with reliable high/low records.",
   caution:"Thousands of correlated patterns fit to user-defined turning points; descriptive holdout counts are not calibrated probabilities or trading evidence."
