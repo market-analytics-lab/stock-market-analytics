@@ -250,6 +250,23 @@ assert.equal(currentMarkers.filter(m=>m.time==="2000-03-24").length,1,
 assert(currentMarkers.some(m=>m.text==="P•"||m.text==="T•"),
   "Chosen pattern overlays must still work when enabled");
 assert.equal(get("candle-label-summary").textContent.includes("175 unique"),true);
+
+const newerLocalDate="2026-11-10";
+get("candle-label-type").value="dL";
+chartClick({time:newerLocalDate});
+unique();
+assert(currentMarkers.some(m=>m.time===newerLocalDate&&m.text==="dL*"),
+  "Newer local user turn must retain its own labeled arrow");
+forwardToggle.events.click({currentTarget:forwardToggle});
+unique();
+const newExpected=new Set(postCandidates.filter(p=>p.date>newerLocalDate&&
+  ["dH","dL","JH","JL"].includes(p.code)).map(p=>p.date));
+assert.equal(postMarkers().length,newExpected.size,
+  "Locally entered later manual turn must suppress earlier model guesses");
+assert(postMarkers().every(m=>m.time>newerLocalDate));
+assert.match(get("candle-forward-status").textContent,/2026-11-10/);
+forwardToggle.events.click({currentTarget:forwardToggle});
+
 console.log("SPX candle annotation test passed: 175 permanent labels,",
   "one marker per session, locally saved duplicate cleanup,",
   "pattern overlays, pre-1997 backcast on/off and class filters.");
