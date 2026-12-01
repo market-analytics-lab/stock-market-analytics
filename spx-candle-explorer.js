@@ -56,6 +56,11 @@
   const advanced=model.advanced||null;
   let showBackcast=false,backcastFilter="core",backcastEngine=advanced?"expanded":"original";
   let showRecentExpanded=false;
+  // Apply the SAME backcast rules in the observable period after the last
+  // user-entered turn. This overlay is independent of 1962–1996 backcasts.
+  const originalForward=model.forwardWatch||null;
+  const expandedForward=advanced?.forwardTransfer||null;
+  let showForward=true,forwardEngine="both",forwardFilter="core";
   function activeBackcast(){
     if(backcastEngine==="expanded"&&advanced)return {candidates:advanced.pastSuggestions};
     return historicalBackcast;
@@ -110,6 +115,74 @@
       manualLabels=[...onePerDate.values()].slice(-500);
     }
   } catch(_) { manualLabels=[]; }
+  function forwardManualAnchor(){
+    const committed=window.SPX_TURNING?.latest?.date||"1900-01-01";
+    return manualLabels.reduce((last,p)=>p.date>last?p.date:last,committed);
+  }
+  function forwardAllowed(type){
+    if(forwardFilter==="all")return true;
+    if(forwardFilter==="core")return ["dH","dL","JH","JL"].includes(type);
+    return type===forwardFilter;
+  }
+  function forwardCandidates(){
+    const lastManual=forwardManualAnchor();
+    const items=[];
+    if(forwardEngine!=="expanded"&&originalForward)
+      for(const item of originalForward.candidates||[])
+        items.push({...item,source:"original",denom:item.outOf||8});
+    if(forwardEngine!=="original"&&expandedForward)
+      for(const item of expandedForward.candidates||[])
+        items.push({...item,source:"expanded",denom:item.top||7});
+    const byTime=new Map();
+    for(const p of items){
+      // Never display already manually labeled candles, calendar futures,
+      // or training-era matches from before the most recent submitted label.
+      if(p.date<=lastManual||p.date>lastDate||!byDate.has(p.date)||
+        !forwardAllowed(p.code))continue;
+      const prior=byTime.get(p.date);
+      if(!prior){
+        byTime.set(p.date,{...p,sources:[{engine:p.source,votes:p.votes,denom:p.denom}]});
+        continue;
+      }
+      // Two models voting for the same type on the same date are ONE
+      // suggested event. Different classes on a date likewise remain one
+      // tentative event, with higher normalized rule agreement preferred.
+      if(prior.code===p.code){
+        prior.sources.push({engine:p.source,votes:p.votes,denom:p.denom});
+      }else{
+        const a=prior.votes/prior.denom,b=p.votes/p.denom;
+        if(b>a||(b===a&&p.source==="expanded"&&prior.source!=="expanded")){
+          byTime.set(p.date,{...p,sources:[{engine:p.source,votes:p.votes,denom:p.denom}]});
+        }
+      }
+    }
+    return [...byTime.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  function forwardStatus(){
+    const target=get("candle-forward-status");
+    if(!target)return;
+    const anchor=forwardManualAnchor();
+    const messages=forwardCandidates().map(p=>{
+      const who=p.sources.map(x=>(x.engine==="expanded"?"Expanded":"Original")+
+        " "+x.votes+"/"+x.denom).join(" + ");
+      return p.date+" "+p.code+"? ("+who+")";
+    });
+    const availability=(!originalForward&&!expandedForward)
+      ?"The updated pre-1997 ruleset report has not loaded yet. " :"";
+    target.textContent=availability+
+      "Latest manual turning point: "+anchor+
+      " · SPX data through "+lastDate+
+      " · "+(showForward?"Showing ":"Hidden · ")+messages.length+
+      " unconfirmed post-label guesses"+(messages.length?": "+messages.join(" · "):". No matches at the selected thresholds.")+
+      " · Signals are on completed candles; possible turns are 1–3 trading sessions later, not established highs/lows.";
+  }
+  function forwardFocus(){
+    const anchor=forwardManualAnchor();
+    const index=full.findIndex(b=>b.time>=anchor);
+    const from=index<0?Math.max(0,full.length-90):Math.max(0,index-12);
+    chart.timeScale().setVisibleLogicalRange({from,to:full.length+3});
+  }
+
   function shareText(){
     return manualLabels.slice().sort((a,b)=>a.date.localeCompare(b.date)).
       map(x=>x.date+" "+x.code).join("\n");
@@ -173,6 +246,20 @@
         });
       }
     }
+    // Same historical "?" rule-consensus logic applied FORWARD from the
+    // final manually identified turn. Confirmed arrows and personal stars
+    // always take priority. Model sources are merged to one circle/date.
+    if(showForward){
+      for(const suggestion of forwardCandidates()){
+        if(uniqueByDay.has(suggestion.date))continue;
+        const type=suggestion.code;
+        uniqueByDay.set(suggestion.date,{
+          time:suggestion.date,
+          position:type.endsWith("H")?"aboveBar":"belowBar",
+          color:colors[type],shape:"circle",text:type+"?",size:1
+        });
+      }
+    }
     // Separate optional recent model signals. "~" indicates a historical
     // date when a JL-like precursor pattern FIRED, not a confirmed low.
     if(showRecentExpanded&&advanced){
@@ -208,6 +295,7 @@
     }
     const markers=[...uniqueByDay.values()].sort((a,b)=>a.time.localeCompare(b.time));
     markerApi.setMarkers(markers);
+    forwardStatus();
   }
   function drawTable(){
     const panel=get("candle-explorer-patterns");panel.replaceChildren();
@@ -400,6 +488,29 @@
     showSignals=!showSignals;event.currentTarget.classList.toggle("active",showSignals);
     event.currentTarget.setAttribute("aria-pressed",String(showSignals));plotMarkers();
   });
+
+  const forwardToggle=get("candle-forward-toggle");
+  const forwardEngineSelect=get("candle-forward-engine");
+  const forwardFilterSelect=get("candle-forward-filter");
+  if(forwardEngineSelect)forwardEngineSelect.value=forwardEngine;
+  if(forwardFilterSelect)forwardFilterSelect.value=forwardFilter;
+  forwardToggle?.addEventListener("click",event=>{
+    showForward=!showForward;
+    event.currentTarget.classList.toggle("active",showForward);
+    event.currentTarget.setAttribute("aria-pressed",String(showForward));
+    event.currentTarget.textContent="Post-label model guesses: "+(showForward?"On":"Off");
+    plotMarkers();
+  });
+  forwardEngineSelect?.addEventListener("change",event=>{
+    forwardEngine=["original","expanded","both"].includes(event.currentTarget.value)
+      ?event.currentTarget.value:"both";
+    plotMarkers();
+  });
+  forwardFilterSelect?.addEventListener("change",event=>{
+    forwardFilter=event.currentTarget.value||"core";
+    plotMarkers();
+  });
+  get("candle-forward-focus")?.addEventListener("click",forwardFocus);
 
   const hypothesisToggle=get("candle-backcast-toggle");
   const hypothesisFilter=get("candle-backcast-filter");
