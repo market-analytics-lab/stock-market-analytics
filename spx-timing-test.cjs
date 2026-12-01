@@ -107,7 +107,7 @@ for(const id of [
  "timing-fabian-visible","timing-fabian-signals","timing-coppock-long",
  "timing-coppock-short","timing-coppock-wma","timing-coppock-threshold",
  "timing-coppock-mode","timing-coppock-visible","timing-coppock-signals",
- "timing-compare-days","timing-reset","timing-coppock-plot"
+ "timing-compare-days","timing-apply","timing-reset","timing-coppock-plot"
 ])assert(html.includes('id="'+id+'"'),"Missing editable indicator control "+id);
 assert(html.indexOf("spx-candle-explorer.js")<html.indexOf("spx-timing-indicators.js"));
 assert(fs.readFileSync("spx-candle-explorer.js","utf8").includes("window.SPX_SECONDARY_CHART="));
@@ -122,7 +122,7 @@ function make(id,{type="number",tagName="INPUT",value="",checked=false}={}){
   elements.set(id,e);return e;
 }
 make("candle-explorer");make("timing-coppock-plot");
-make("timing-fabian-status");make("timing-coppock-status");make("timing-reset",{type:"button",tagName:"BUTTON"});
+make("timing-fabian-status");make("timing-coppock-status");make("timing-reset",{type:"button",tagName:"BUTTON"});make("timing-apply",{type:"button",tagName:"BUTTON"});
 const pairs={
   "timing-fabian-weeks":"39","timing-fabian-buffer":"0",
   "timing-fabian-confirm":"1","timing-coppock-long":"14",
