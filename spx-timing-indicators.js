@@ -82,6 +82,15 @@
       values[i]=rolling/w;
       const margin=o.fabianBuffer/100,close=weeks[i].close,ma=values[i];
       const above=close>ma*(1+margin),below=close<ma*(1-margin);
+      // The first available 39-week average establishes a baseline.
+      // Do not count this as a crossover when no earlier SMA existed.
+      if(i===w-1){
+        prevTrend=above?"up":below?"down":"neutral";
+        upCount=above?1:0;downCount=below?1:0;
+        prevValue=ma;
+        table.push({date:weeks[i].date,close,ma,above,below});
+        continue;
+      }
       upCount=above?upCount+1:0;
       downCount=below?downCount+1:0;
       let direction=null;
