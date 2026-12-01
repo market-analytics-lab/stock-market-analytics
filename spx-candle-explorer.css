@@ -83,3 +83,7 @@
 .spx-coppock-plot {width:100%;height:190px;min-width:0;overflow:hidden;}
 @media(max-width:850px){.spx-timing-grid{grid-template-columns:1fr}.spx-timing-results{grid-template-columns:1fr}}
 @media(max-width:540px){.spx-timing-tools{padding:9px}.spx-timing-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.spx-coppock-plot{height:160px}}
+
+.spx-timing-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.spx-timing-actions #timing-apply{border-color:var(--accent);color:var(--accent);}
+.spx-timing-actions #timing-apply:hover{background:var(--accent-bg);}
