@@ -52,8 +52,19 @@
     }
     if(groups.length){
       const last=groups.at(-1);
-      const isFriday=new Date(last.date+"T12:00:00Z").getUTCDay()===5;
-      if(!acceptLastFriday||!isFriday)groups.pop();
+      const day=new Date(last.date+"T12:00:00Z");
+      if(acceptLastFriday) {
+        if(day.getUTCDay()!==5)groups.pop();
+      }else{
+        // The final month closes on the final calendar weekday even if
+        // the following month's data has not arrived yet. Holiday-shortened
+        // weeks without a verified last session are handled conservatively.
+        const lastBusiness=new Date(Date.UTC(day.getUTCFullYear(),
+          day.getUTCMonth()+1,0,12));
+        while(lastBusiness.getUTCDay()===0||lastBusiness.getUTCDay()===6)
+          lastBusiness.setUTCDate(lastBusiness.getUTCDate()-1);
+        if(last.date<lastBusiness.toISOString().slice(0,10))groups.pop();
+      }
     }
     return groups;
   }
