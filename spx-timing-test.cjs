@@ -43,8 +43,8 @@ assert.equal(f.completeWeeks,4);
 assert.equal(f.table[0].ma,105);
 assert.equal(f.table[1].ma,115);
 assert.equal(f.table[2].ma,105);
-assert.equal(f.events[0].date,"2024-01-12");
-assert.equal(f.events[0].direction,"up");
+assert.equal(f.events.some(e=>e.date==="2024-01-12"),false,
+  "First observed SMA is a baseline, not an up-cross signal");
 assert.equal(f.events.at(-1).date,"2024-01-26");
 assert.equal(f.events.at(-1).direction,"down");
 const delayed=t.fabian(fridays,{fabianWeeks:2,fabianConfirm:2});
