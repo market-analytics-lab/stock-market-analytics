@@ -238,6 +238,30 @@
           </select>
           <span id="candle-backcast-count" class="candle-backcast-count" role="status" aria-live="polite">Loading historical candidate dates…</span>
         </div>
+        <div class="candle-explorer-toolbar candle-forward-toolbar" aria-label="Apply historical backcast model rules after the last manually identified SPX turning point">
+          <span class="tool-name">AFTER LAST MANUAL HIGH / LOW</span>
+          <button type="button" id="candle-forward-toggle" class="active" aria-pressed="true" title="Show model-only hypotheses using the same historical backcast rules after your latest manually labeled candle">Post-label model guesses: On</button>
+          <label for="candle-forward-engine" class="tool-name">HISTORICAL RULESET</label>
+          <select id="candle-forward-engine" aria-label="Select which pre-1997 model rules to carry into the latest market">
+            <option value="both" selected>Both pre-1997 pattern models</option>
+            <option value="expanded">Expanded pre-1997 rules</option>
+            <option value="original">Original pre-1997 rules</option>
+          </select>
+          <label for="candle-forward-filter" class="tool-name">SHOW</label>
+          <select id="candle-forward-filter" aria-label="Filter current model guesses by turning-point category">
+            <option value="core" selected>Moderate &amp; major (dH/dL/JH/JL)</option>
+            <option value="all">All six, including bear guesses</option>
+            <option value="dH">dH only</option>
+            <option value="dL">dL only</option>
+            <option value="JH">JH only</option>
+            <option value="JL">JL only</option>
+            <option value="RH">RH only — tiny sample</option>
+            <option value="RL">RL only — tiny sample</option>
+          </select>
+          <button type="button" id="candle-forward-focus">View since my last marker</button>
+        </div>
+        <p id="candle-forward-status" class="candle-forward-status" role="status" aria-live="polite">Checking completed daily candles after the latest manually labeled SPX turning point…</p>
+        <p class="candle-backcast-caution">Markers ending <strong>?</strong> after your final labeled turning point are unconfirmed model <strong>precursor candles</strong>, using the same rules and vote thresholds as the pre-1997 historical guesses. They are not future-dated highs or lows. The marker dates appear only once completed OHLC data is available, and suggested events would fall 1–3 trading sessions later.</p>
         <div class="candle-explorer-toolbar" aria-label="Recent expanded candle-model signals">
           <button type="button" id="candle-expanded-recent-toggle" aria-pressed="false" title="Toggle expanded model setup markers from 2025 onward">Recent expanded-model setups: Off</button>
           <span id="candle-expanded-recent-count" class="candle-backcast-count" role="status" aria-live="polite">Checking newer pattern setups…</span>
@@ -347,7 +371,7 @@
           <strong style="color:#c0b0ff">JL◇</strong> delayed price-confirmed JL-like pivot, not a confirmed JL ·
           <strong style="color:#bca4ff">JL~</strong> speculative JL precursor setup ·
           <strong style="color:#bca4ff">P• / T•</strong> discovered-pattern occurrence (training / later holdout) ·
-          <strong>?</strong> 1962–1996 backward-applied model hypothesis (circle, not a confirmed high/low).
+          <strong>?</strong> unconfirmed pre-1997 or post-last-manual-label pattern guess (circle, never a confirmed high or low).
         </p>
         <div id="candle-explorer-status" class="candle-explorer-status">Loading multidecade SPX candle-pattern results…</div>
         <p id="candle-label-summary" class="candle-explorer-status" role="status">Checking historical labels…</p>
