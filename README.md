@@ -23,6 +23,18 @@ Weekly/monthly candles are aggregated from **actual daily OHLC** bars. The 15-mi
 
 The separate [SPX Candlestick Pattern Explorer](https://market-analytics-lab.github.io/stock-market-analytics/#candle-explorer) now includes **17,549 actual archived daily index records** from **March 4, 1957 through November 20, 2026** (automatically extended as the daily SPX feed updates). The normal 1871+ history remains a monthly index-level line on the main chart; no monthly observations are converted into synthetic candles.
 
+### Adjustable Fabian timing and Coppock Curve
+
+The second chart now includes two independently configurable overlays. They are **indicators applied to SPX prices**, not instructions to buy or sell:
+
+- **Fabian 39-week timing:** a yellow price overlay computed from the **simple average of the last 39 completed weekly SPX closes**. Standard weekly-bar crossings are marked **F↑** or **F↓** on the weekly average itself. Adjustable: **weekly SMA length (2–104)**, **close-versus-average buffer (0–10%)**, and **consecutive weekly confirmations (1–5)**, plus show/hide trend and signals. The default 39-week method follows Richard Fabian's weekly timing approach; the original fund-composite version is adapted here to the S&P 500 index. Background: [1996 Fabian historical description](https://www.latimes.com/archives/la-xpm-1996-12-10-fi-7687-story.html).
+- **Coppock Curve:** a synchronized lower oscillator chart, built using **actual completed monthly closes**, with default **WMA₁₀(ROC₁₄ + ROC₁₁)**. The two ROC periods (1–60 months), WMA period (2–48 months) and negative trough threshold (0 to −30) are adjustable. Choose **trough turns**, **zero crosses** or **both**, independently toggle the curve or its C↑/C↓ signal arrows. The above-zero downward-turn comparison is an optional symmetric extension for high detection; Coppock's original emphasis was long-term buying after negative upturns. Reference: [TC2000 Coppock description](https://help.tc2000.com/m/69404/l/745024-coppock-curve).
+- **Alignment:** the weekly Fabian line is drawn directly over the second OHLC chart. The Coppock oscillator is directly below and its daily x-axis is synchronized with the second chart. The weekly/monthly periods are genuine calendar trading groups; no fake price history is generated.
+- **Adjustable historical comparison:** change the tolerance from **±0 to ±60 trading sessions** and view how many of the 175 user-supplied high/low dates have the corresponding up/down indicator signal nearby. This is *descriptive matching*, not walk-forward predictive performance; a signal after a user-defined turn is counted too.
+- **Default controls:** Fabian **39 weeks, 0% buffer, 1 confirmation**; Coppock **14/11 ROC and 10-month WMA, threshold 0, below-zero turns**. Select **Reset defaults** to restore both. Browser settings persist locally; no indicators, settings or inferred events overwrite the user's 175 permanent turning-point annotations.
+
+Calculation unit tests and interactive control tests: `node spx-timing-test.cjs`. All weekly/monthly data are derived from `spx-long-ohlc.js`, the same genuine index history as the price chart. The historical dataset may be several sessions behind today's market if the provider fails; each status shows the last completed source period. Weekly/montly signal changes are slow and often *lag* exact tops or bottoms.
+
 ### Historical OHLC coverage and accuracy
 
 - **1957–December 2018**: Yahoo Finance daily S&P 500 history from [vijinho/sp500](https://github.com/vijinho/sp500), cross-checked for valid OHLC.
