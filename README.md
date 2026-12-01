@@ -82,25 +82,36 @@ In addition to model-only `JL~` candlestick *setup dates*, the second chart now 
 
 For the last user-confirmed JL on **March 30, 2026**, the first matching price confirmation occurred **April 7, 2026**. A historical heuristic can miss genuine labeled JLs and can also flag irrelevant intermediate lows; do not interpret these as proof of the next market bottom. The new toggle **Recent expanded-model setups** displays both the `JL~` trigger dates and any `JL◇` delayed price pivots; both remain off by default.
 
-### Carry the pre-1997 guesses forward after the last manually marked turn
+### Full-history model guesses — 1962 to the latest completed SPX candle
 
-The second SPX chart now offers **Post-label model guesses: On/Off** (on by default) and a **View since my last marker** shortcut. The starting boundary is the **most recent manually identified SPX date**, currently **October 6, 2026 (JH)**. If an additional local browser annotation is dated later than the GitHub label, the overlay automatically hides guesses on or before that newer local date. The rule generators update the boundary automatically when further historical labels are committed.
+The second chart now has **All-date model guesses: On/Off** (on by default). The exact rule combinations previously used to generate pre-1997 guesses are applied to **every trading day with credible OHLC**, including the 1997–2024 period containing the user's own labels and the period after the most recent manual JH on October 6, 2026. No candles are interpolated or future dates fabricated. The close-only/flat pre-1962 data remains available as a price line, not a wick-pattern input.
 
-The **Original pre-1997 rules** option applies the exact 1997–2018 selected top-eight consensus rules, five/six-vote thresholds, 8-day nonflat-candle safeguard, one-guess-per-date selection, and per-class cooldown previously used on 1962–1996 candles. The **Expanded pre-1997 rules** option applies the same seven-rule/four-vote/18-session-cooldown ensemble used for its earlier backcasts. **Both pre-1997 pattern models** (default) merges their dates, displays any agreement from both, and retains at most one model-guess circle per trading date. The independent category selector lets users display only dH/dL/JH/JL, all six, or any individual class; RH/RL remain very small-sample explorations.
+The toolbar allows the **Original**, **Expanded**, or **Both pre-1997 pattern engines** (default) and filtering by dH, dL, JH, JL, RH, RL, or all six. The original model uses the same top-eight consensus, five/six-vote thresholds and cooldowns. The expanded uses the same seven-rule, four-vote, eighteen-session cooldown. The original pre-1997 and post-2026 candidate lists are *preserved*, not refitted to recent candles. Existing independent before-1997 controls can be used when the full-history overlay is off.
 
-**Initial results on actual, completed SPX daily candles through November 27, 2026:**
+**Initial entire-dataset counts (through November 27, 2026):**
 
-| Date of historical rule match | Unconfirmed precursor type | Agreement |
+| Model | Pre-1997 | 1997–last manual marker | After last manual marker | Total |
+|---|---:|---:|---:|---:|
+| Original | 380 | 328 | 3 | 711 |
+| Expanded | 50 | 66 | 1 | 117 |
+
+The two models can flag identical dates; the combined view deduplicates to **one question-mark circle per trading date**. Each user-labeled turning-point arrow or browser-saved star takes priority over a guess on that *same* date, avoiding duplicate flags. Even when a guess falls on a manual label, it remains included in the comparison calculations.
+
+The **historical comparison table**, filtered by category and selected pattern engine, displays how many of the 175 manually labeled highs and lows were preceded by a same-class pattern guess **1–3 actual trading sessions earlier**, and how many had a same-class guess **within ±10 trading sessions**. It also shows how many guesses the model generated in each class. These counts compare the model's guesses with the user's annotations but are **not a measure of prospective trading skill**.
+
+**Crucial time-period distinction:** 1962–1996 guesses are retrospectively transferred *backward* from later learned patterns. 1997–2018 guesses overlap the original model's training period or the expanded model's training/validation years (**in-sample**). The 2019+ guesses are later historical observations made by these fixed rules. Correlated pattern votes are **not probabilities**; none guarantees a high or low one to three trading sessions later. The daily refresh recomputes full-history results on newer verified SPX OHLC while retaining the 175 permanent labels.
+
+### Recent example dates, all preserved
+
+| Candle-pattern trigger date | Unconfirmed precursor | Research agreement |
 |---|---|---|
-| 2026-10-16 | dL (moderate low) | Original 6 / 8 rules |
-| 2026-11-05 | JL (major low) | Original 5 / 8 and expanded 7 / 7 rules |
-| 2026-11-19 | dL (moderate low) | Original 5 / 8 rules |
-
-These are **dates when hypothetical candle setups occurred**, not confirmed highs/lows. A model hypothesis suggests a possible human-defined turn 1–3 trading sessions *after* the trigger; it does not forecast any future candle price or guarantee a date. The apparent rule agreement is based on **correlated candidate patterns** and is **not a probability**. The model cannot mark sessions newer than the latest actual stored SPX OHLC observation. New completed daily SPX bars are processed by the existing refresh workflow, and the historical-rule transfer is recomputed automatically without altering any of the user's 175 labels. Browser-local newly labeled turning points suppress past guessed signals; once those dates are shared and committed, the model's source boundary updates too.
+| 2026-10-16 | dL | Original 6 / 8 |
+| 2026-11-05 | JL | Original 5 / 8 and Expanded 7 / 7 |
+| 2026-11-19 | dL | Original 5 / 8 |
 
 ### Historical and recent marker toggles
 
-The **Show model guesses** historical overlay can choose **Expanded candle recognition** (new default) or **Original pattern recognition**, and filter by label. The expanded default uses fewer rule-consensus candidates in 1962–1996; the original older scan is still available. The optional **Recent expanded-model setups** toggle shows distinct `dH~`, `dL~`, `JH~`, `JL~` rule-trigger circles and delayed `JL◇` price-pivot circles on 2025+ historical candles, without overwriting confirmed arrows or browser labels. Both overlays are off by default.
+The **Show model guesses** historical overlay can choose **Expanded candle recognition** (new default) or **Original pattern recognition**, and filter by label. The expanded default uses fewer rule-consensus candidates in 1962–1996; the original older scan is still available. The optional **Recent expanded-model setups** toggle shows distinct `dH~`, `dL~`, `JH~`, `JL~` rule-trigger circles and delayed `JL◇` price-pivot circles on 2025+ historical candles, without overwriting confirmed arrows or browser labels. These two specialized overlays remain off by default; the **full-history model overlay is on by default**.
 
 Tests: `node spx-candle-advanced-test.cjs` checks reproducibility and verifies that changing 2019+ prices cannot change the rules selected using 1997–2018, while `node spx-candle-ui-test.cjs` checks control behavior and one marker per day.
 
