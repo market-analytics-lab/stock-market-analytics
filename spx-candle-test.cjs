@@ -27,6 +27,29 @@ assert(labels.points.every(p=>dates.has(p.date)),"Every historic user label must
 assert.equal(report.dateStart,"1962-01-02");
 assert.equal(report.historicalBackcast.start,"1962-01-02");
 assert.equal(report.historicalBackcast.end,"1996-12-31");
+const originalForward=report.forwardWatch;
+assert.equal(originalForward.lastManualDate,labels.latest.date);
+assert.equal(originalForward.lastManualCode,labels.latest.code);
+assert.equal(originalForward.asOf,history.asOf);
+assert.equal(originalForward.sameHistoricalVoteThresholds,true);
+assert.equal(originalForward.chosenTopRulesPerType,
+  report.historicalBackcast.chosenTopRulesPerType);
+assert.deepEqual(originalForward.minimumAgreeingRules,
+  report.historicalBackcast.minimumAgreeingRules);
+const forwardDays=new Set();
+for(const p of originalForward.candidates){
+  assert(p.date>labels.latest.date&&p.date<=history.asOf);
+  assert(dates.has(p.date),"Forward guess requires a real historical SPX candle");
+  assert(!forwardDays.has(p.date),"Only one forward guess allowed per trading day");
+  forwardDays.add(p.date);
+  assert(p.votes>=originalForward.minimumAgreeingRules[p.code]);
+  assert(p.votes<=p.outOf);
+}
+assert.deepEqual(JSON.parse(JSON.stringify(originalForward.counts)),
+  Object.fromEntries(labels.codes.map(code=>[
+    code,originalForward.candidates.filter(x=>x.code===code).length
+  ])));
+
 assert.equal(report.historicalBackcast.noNewTrainingLabels,true);
 assert.equal(report.historicalBackcast.sourceRulesFrom,"1997–2018 labeled-data discovery");
 assert(report.historicalBackcast.candidates.length>20);
