@@ -111,6 +111,89 @@ for(const id of [
 ])assert(html.includes('id="'+id+'"'),"Missing editable indicator control "+id);
 assert(html.indexOf("spx-candle-explorer.js")<html.indexOf("spx-timing-indicators.js"));
 assert(fs.readFileSync("spx-candle-explorer.js","utf8").includes("window.SPX_SECONDARY_CHART="));
+
+// Render the controls in a minimal DOM/chart harness and verify interactive
+// changes affect overlays and are persisted without modifying price candles.
+const elements=new Map();
+function make(id,{type="number",tagName="INPUT",value="",checked=false}={}){
+  const e={id,type,tagName,value,checked,events:{},style:{},
+    clientWidth:1000,clientHeight:190,
+    addEventListener(k,fn){this.events[k]=fn;}};
+  elements.set(id,e);return e;
+}
+make("candle-explorer");make("timing-coppock-plot");
+make("timing-fabian-status");make("timing-coppock-status");make("timing-reset",{type:"button",tagName:"BUTTON"});
+const pairs={
+  "timing-fabian-weeks":"39","timing-fabian-buffer":"0",
+  "timing-fabian-confirm":"1","timing-coppock-long":"14",
+  "timing-coppock-short":"11","timing-coppock-wma":"10",
+  "timing-coppock-threshold":"0","timing-compare-days":"15"
+};
+for(const [id,value] of Object.entries(pairs))make(id,{value});
+for(const id of ["timing-fabian-visible","timing-fabian-signals",
+ "timing-coppock-visible","timing-coppock-signals"])
+  make(id,{type:"checkbox",checked:true});
+make("timing-coppock-mode",{type:"select-one",tagName:"SELECT",value:"trough"});
+const chartCalls=[];
+function fakeChart(){
+  const scale={
+    applyOptions(){},setVisibleLogicalRange(range){this.range=range;},
+    getVisibleLogicalRange(){return{from:20,to:200}},
+    subscribeVisibleLogicalRangeChange(cb){this.synced=cb;}
+  };
+  return {
+    series:[],timeScale(){return scale;},
+    addSeries(){
+      const series={data:[],markers:[],setData(v){this.data=v;},
+        createPriceLine(){}};
+      this.series.push(series);return series;
+    },
+    resize(){},applyOptions(){}
+  };
+}
+const fakePriceChart=fakeChart();
+const host={full:rows,chart:fakePriceChart,surface:{clientWidth:1000}};
+let oscChart;
+const L={
+  LineSeries:{},
+  createSeriesMarkers(series){return{setMarkers(markers){series.markers=markers;}}},
+  createChart(){oscChart=fakeChart();return oscChart;}
+};
+const saves={};
+const ui=vm.createContext({
+  window:{SPX_SECONDARY_CHART:host,LightweightCharts:L,SPX_TURNING:labelsScope.window.SPX_TURNING},
+  document:{getElementById(id){return elements.get(id)||null;}},
+  localStorage:{getItem(key){return saves[key]||null},
+    setItem(key,val){saves[key]=val;}},
+  console,Date,Number,Math,Array,Map,Set
+});
+vm.runInContext(script,ui,{timeout:45000});
+assert.equal(fakePriceChart.series.length,1);
+assert.equal(oscChart.series.length,1);
+assert.equal(fakePriceChart.series[0].data.length>10000,true);
+assert.equal(oscChart.series[0].data.length,rows.length);
+assert(ui.window.SPX_TIMING_LAST);
+const original=ui.window.SPX_TIMING_LAST;
+const attr=elements.get("timing-fabian-weeks");
+attr.value="13";attr.events.change();
+assert.equal(ui.window.SPX_TIMING_LAST.settings.fabianWeeks,13);
+assert(ui.window.SPX_TIMING_LAST.fabian.table.length>original.fabian.table.length);
+const wma=elements.get("timing-coppock-wma");
+wma.value="4";wma.events.change();
+assert.equal(ui.window.SPX_TIMING_LAST.settings.coppockWma,4);
+assert(ui.window.SPX_TIMING_LAST.coppock.table.length>original.coppock.table.length);
+elements.get("timing-fabian-visible").checked=false;
+elements.get("timing-fabian-visible").events.change();
+assert.equal(fakePriceChart.series[0].data.length,0);
+assert.equal(ui.window.SPX_TIMING_LAST.settings.fabianVisible,false);
+assert(saves["spx-timing-attrs-v1"].includes('"fabianVisible":false'));
+elements.get("timing-reset").events.click();
+assert.equal(ui.window.SPX_TIMING_LAST.settings.fabianWeeks,39);
+assert.equal(ui.window.SPX_TIMING_LAST.settings.coppockWma,10);
+assert.equal(fakePriceChart.series[0].data.length>10000,true);
+assert.equal(elements.get("timing-coppock-wma").value,"10");
+assert.equal(elements.get("timing-fabian-visible").checked,true);
+
 console.log("Fabian / Coppock timing tests passed:",F.completeWeeks,
   "weekly closes,",C.completedMonths,"completed monthly closes,",
   F.events.length,"Fabian signals,",C.events.length,"Coppock events");
