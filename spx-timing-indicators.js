@@ -266,7 +266,9 @@
     if(coppockMarkers)coppockMarkers.setMarkers(settings.coppockVisible&&settings.coppockSignals?
       marks(C.events,"C","#7ee0b1","#d4a0fc"):[]
     );
-    get("timing-coppock-plot").style.opacity=settings.coppockVisible?"1":".45";
+    const panel=get("timing-coppock-panel");
+    if(panel)panel.style.display=settings.coppockVisible?"":"none";
+    if(settings.coppockVisible)oscillator.resize(oscRoot.clientWidth,oscRoot.clientHeight);
     const labels=window.SPX_TURNING?.points||[];
     const Fcount=matchToTurns(F.events,labels,fullDates,settings.compareDays);
     const Ccount=matchToTurns(C.events,labels,fullDates,settings.compareDays);
