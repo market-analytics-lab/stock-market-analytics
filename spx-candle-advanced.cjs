@@ -396,6 +396,40 @@ function keepOneByDate(events){
   }
   return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
+/*
+ * Post-manual-turn continuation of the PRE-1997 backcast procedure.
+ * Identical seven-rule ensemble, four-vote threshold, 18-session cooldown
+ * and one suggestion per date. Unlike backcasts, these are contemporary
+ * *historical* signals on observed, fully completed daily candles only.
+ */
+const lastManualTurn=turns.latest;
+const postLastLabel=[];
+for(const code of ids){
+  let lastAccepted=-Infinity;
+  for(let i=warmup;i<N;i++){
+    const date=bars[i].date;
+    if(date<=lastManualTurn.date||!goodContext[i])continue;
+    const votes=consensusOnDay(code,i);
+    if(votes<minVotes[code]||i-lastAccepted<18)continue;
+    postLastLabel.push({date,code,votes,top:chosen[code].length});
+    lastAccepted=i;
+  }
+}
+const forwardTransfer={
+  lastManualDate:lastManualTurn.date,lastManualCode:lastManualTurn.code,
+  asOf:bars.at(-1).date,
+  sourceTraining:"1997–2014 labels, 2015–2018 validation",
+  sameRulesAsPre1997:true,chosenTopRulesPerType:7,minimumVotes:minVotes,
+  cooldownSessions:18,signalLeadTradingDays:[1,3],
+  candidates:keepOneByDate(postLastLabel),
+  note:"Uses exact ensemble, vote threshold and cooldown of historical pre-1997 expanded-model guesses on genuine observed days after the last manual SPX turning-point label. Guesses are 1–3-session precursor setups, never confirmed extrema or future candle dates."
+};
+forwardTransfer.counts=Object.fromEntries(ids.map(code=>[
+  code,forwardTransfer.candidates.filter(x=>x.code===code).length
+]));
+console.log("Advanced forward transfer since",lastManualTurn.date,
+  JSON.stringify(forwardTransfer.counts),JSON.stringify(forwardTransfer.candidates));
+
 const earliestJL=turns.points.filter(x=>x.code==="JL").sort((a,b)=>a.date.localeCompare(b.date)).at(-1)?.date||null;
 const jlSuggestions=keepOneByDate(recent).filter(x=>x.code==="JL");
 const lastJLSuggestion=jlSuggestions.at(-1)||null;
@@ -457,13 +491,14 @@ const watch={
   precisionClaim:false
 };
 const out={
-  name:"Independent SPX Multi-Horizon Candlestick Study",version:"2026-11-23-expanded-v2",
+  name:"Independent SPX Multi-Horizon Candlestick Study",version:"2026-12-01-forward-transfer-v3",
   asOf:source.asOf,dates:{start:bars[0].date,trainEnd:"2014-12-31",
     validationEnd:"2018-12-31",holdoutStart:"2019-01-01"},
   featureCount:atoms.length,combinationCount:candidates.length,
   distinctFamilies:[...new Set(atoms.map(x=>x.family))],
   studies:results,baselines:baseline,samples:counts,
   pastSuggestions:keepOneByDate(pre97),
+  forwardTransfer,
   recentSuggestions:keepOneByDate(recent),
   automaticJLPricePivots:pricePivots.filter(p=>p.pivotDate>="2025-01-01"),
   labelsCovered:turns.counts,
