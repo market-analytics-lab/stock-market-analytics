@@ -47,6 +47,33 @@
   });
   const legacy=full.filter(b=>firstWickDate && b.time<firstWickDate).map(b=>({time:b.time,value:b.close}));
   if(legacy.length)legacyLine.setData(legacy);
+  // Calendar-year boundaries on the daily SPX chart. Each marker is anchored
+  // to the first available trading bar of its year (not a fabricated Jan 1 bar).
+  // Render in a pointer-transparent layer so zoom, pan and candle clicks work.
+  const yearLayer=node("div","spx-year-boundaries");
+  surface.appendChild(yearLayer);
+  const yearStartIndices=[];
+  for(let i=0;i<full.length;i++){
+    if(i===0||full[i].time.slice(0,4)!==full[i-1].time.slice(0,4))
+      yearStartIndices.push({index:i,year:full[i].time.slice(0,4)});
+  }
+  function paintYearBoundaries(){
+    const scale=chart.timeScale();
+    const width=surface.clientWidth;
+    const fragment=document.createDocumentFragment();
+    for(const entry of yearStartIndices){
+      const x=scale.logicalToCoordinate(entry.index);
+      if(x===null||!Number.isFinite(x)||x<0||x>width)continue;
+      const line=node("div","spx-year-boundary");
+      line.style.left=x+"px";
+      line.setAttribute("aria-hidden","true");
+      const label=node("span","spx-year-boundary-label",entry.year);
+      line.appendChild(label);
+      fragment.appendChild(line);
+    }
+    yearLayer.replaceChildren(fragment);
+  }
+  chart.timeScale().subscribeVisibleLogicalRangeChange(paintYearBoundaries);
   const markerApi=typeof lib.createSeriesMarkers==="function"?lib.createSeriesMarkers(candles,[]):null;
   const byDate=new Map(full.map(b=>[b.time,b]));
   let code="JL",id=null,showSignals=false,logScale=false;
@@ -692,7 +719,7 @@
     get("candle-explorer-crosshair").textContent=bar.time+" · O "+bar.open.toFixed(2)+
       " H "+bar.high.toFixed(2)+" L "+bar.low.toFixed(2)+" C "+bar.close.toFixed(2);
   });
-  if(typeof ResizeObserver==="function")new ResizeObserver(()=>chart.resize(surface.clientWidth,surface.clientHeight)).observe(surface);
+  if(typeof ResizeObserver==="function")new ResizeObserver(()=>{chart.resize(surface.clientWidth,surface.clientHeight);paintYearBoundaries();}).observe(surface);
   if(typeof MutationObserver==="function")new MutationObserver(paintTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   const quality=get("candle-historical-quality");
   if(quality)quality.textContent=
@@ -705,6 +732,6 @@
   // Provide the second chart's original daily time axis to optional
   // independently loaded timing overlays; no primary chart is affected.
   window.SPX_SECONDARY_CHART={chart,candles,full,surface};
-  paintTheme();render();setRange("6M");
+  paintTheme();render();setRange("6M");paintYearBoundaries();
   const b=full.at(-1);get("candle-explorer-crosshair").textContent=b.time+" · O "+b.open.toFixed(2)+" H "+b.high.toFixed(2)+" L "+b.low.toFixed(2)+" C "+b.close.toFixed(2);
 })();
