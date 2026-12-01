@@ -54,6 +54,19 @@ assert.deepEqual(JSON.parse(JSON.stringify(expandedForward.counts)),
   Object.fromEntries(["dH","dL","JH","JL"].map(code=>[
     code,expandedForward.candidates.filter(x=>x.code===code).length
   ])));
+const allExpanded=study.fullChartGuesses;
+assert.equal(allExpanded.sameRulesAsPre1997,true);
+assert.equal(allExpanded.sections.before1997,study.pastSuggestions.length);
+assert.equal(allExpanded.sections.afterLastLabel,expandedForward.candidates.length);
+assert(allExpanded.sections.years1997ThroughLastLabel>20);
+assert.equal(allExpanded.candidates.length,
+  Object.values(allExpanded.sections).reduce((sum,n)=>sum+n,0));
+assert.deepEqual(JSON.parse(JSON.stringify(allExpanded.candidates.filter(p=>p.date<"1997-01-01"))),
+  JSON.parse(JSON.stringify(study.pastSuggestions)));
+assert.deepEqual(JSON.parse(JSON.stringify(allExpanded.candidates.filter(p=>p.date>labels.latest.date))),
+  JSON.parse(JSON.stringify(expandedForward.candidates)));
+assert.equal(new Set(allExpanded.candidates.map(p=>p.date)).size,allExpanded.candidates.length);
+assert(allExpanded.candidates.every(p=>realDates.has(p.date)&&p.votes<=p.top));
 const lastLabel=labels.points.filter(p=>p.code==="JL").at(-1)?.date;
 assert.equal(study.latestJL.lastConfirmedJL,lastLabel);
 assert(study.latestJL.lastModelJLTrigger===null ||
