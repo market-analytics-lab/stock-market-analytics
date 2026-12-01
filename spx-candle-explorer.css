@@ -94,3 +94,10 @@
 .candle-forward-toolbar button.active {border-color:#b9a5f2;color:#b9a5f2;}
 .candle-forward-status {font-size:11px;line-height:1.7;color:var(--muted);margin:6px 2px 4px;overflow-wrap:anywhere;}
 @media(max-width:680px){.candle-forward-toolbar select{width:100%;max-width:none;}}
+
+/* Entire 1962+ history: side-by-side manual turn comparison. */
+.candle-all-compare{overflow-x:auto;max-width:100%;margin:9px 0 8px;}
+.candle-all-compare .candle-pattern-table{width:100%;min-width:680px;}
+.candle-all-compare th,.candle-all-compare td{font-size:11px;white-space:normal;}
+.candle-all-compare .candle-explorer-note{font-size:11px;line-height:1.6;color:var(--muted);margin:8px 0 3px;}
+.candle-forward-toolbar{border-left:3px solid #bba5ff;}
