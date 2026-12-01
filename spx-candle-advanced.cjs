@@ -430,6 +430,50 @@ forwardTransfer.counts=Object.fromEntries(ids.map(code=>[
 console.log("Advanced forward transfer since",lastManualTurn.date,
   JSON.stringify(forwardTransfer.counts),JSON.stringify(forwardTransfer.candidates));
 
+/*
+ * ALL-ERA view of the SAME expanded 7-rule, 4-vote ensemble used for
+ * pre-1997 guess circles. The intervening 1997-through-final-manual-label
+ * era is scanned WITHOUT using future bars. Preserve previous pre-1997 and
+ * post-last-label candidate lists unchanged so toggles compare consistently.
+ *
+ * 1997–2018 are fitted/validated training-era patterns, NOT fresh forecasts.
+ */
+const interveningVotes=[];
+for(const code of ids){
+  let lastAccepted=-Infinity;
+  for(let i=warmup;i<N;i++){
+    const date=bars[i].date;
+    if(date<"1997-01-01"||date>lastManualTurn.date||!goodContext[i])continue;
+    const votes=consensusOnDay(code,i);
+    if(votes<minVotes[code]||i-lastAccepted<18)continue;
+    interveningVotes.push({date,code,votes,top:chosen[code].length});
+    lastAccepted=i;
+  }
+}
+const expandedIntervening=keepOneByDate(interveningVotes);
+const allEraExpanded=[...keepOneByDate(pre97),...expandedIntervening,
+  ...forwardTransfer.candidates].sort((a,b)=>a.date.localeCompare(b.date));
+if(new Set(allEraExpanded.map(x=>x.date)).size!==allEraExpanded.length)
+  throw new Error("Duplicate all-era expanded pattern guess date");
+const fullChartGuesses={
+  firstDate:bars[0].date,lastDate:bars.at(-1).date,
+  sameRulesAsPre1997:true,
+  trainingPeriod:"1997–2014",validationPeriod:"2015–2018",
+  afterTestStart:"2019-01-01",sourceRuleCount:7,
+  minimumVotes:minVotes,cooldownSessions:18,
+  signalLeadTradingDays:[1,3],
+  note:"Same expanded rules trained on 1997–2014 and chosen using 2015–2018 validation, applied to all genuine 1962–2026 observed daily OHLC. 1997–2018 visible markers are in-sample; 1962–1996 are backwards transfer; later historical candidates are observational and not proven profit-generating signals.",
+  candidates:allEraExpanded,
+  sections:{
+    before1997:keepOneByDate(pre97).length,
+    years1997ThroughLastLabel:expandedIntervening.length,
+    afterLastLabel:forwardTransfer.candidates.length
+  },
+  counts:Object.fromEntries(ids.map(k=>[
+    k,allEraExpanded.filter(x=>x.code===k).length
+  ]))
+};
+
 const earliestJL=turns.points.filter(x=>x.code==="JL").sort((a,b)=>a.date.localeCompare(b.date)).at(-1)?.date||null;
 const jlSuggestions=keepOneByDate(recent).filter(x=>x.code==="JL");
 const lastJLSuggestion=jlSuggestions.at(-1)||null;
@@ -491,14 +535,14 @@ const watch={
   precisionClaim:false
 };
 const out={
-  name:"Independent SPX Multi-Horizon Candlestick Study",version:"2026-12-01-forward-transfer-v3",
+  name:"Independent SPX Multi-Horizon Candlestick Study",version:"2026-12-01-all-era-v4",
   asOf:source.asOf,dates:{start:bars[0].date,trainEnd:"2014-12-31",
     validationEnd:"2018-12-31",holdoutStart:"2019-01-01"},
   featureCount:atoms.length,combinationCount:candidates.length,
   distinctFamilies:[...new Set(atoms.map(x=>x.family))],
   studies:results,baselines:baseline,samples:counts,
   pastSuggestions:keepOneByDate(pre97),
-  forwardTransfer,
+  forwardTransfer,fullChartGuesses,
   recentSuggestions:keepOneByDate(recent),
   automaticJLPricePivots:pricePivots.filter(p=>p.pivotDate>="2025-01-01"),
   labelsCovered:turns.counts,
