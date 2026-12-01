@@ -305,6 +305,7 @@
     const el=get(id);
     if(el)el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"change",change);
   }
+  get("timing-apply")?.addEventListener("click",change);
   get("timing-reset")?.addEventListener("click",()=>{
     settings=sanitize(defaults);putInputs();
     try{localStorage.setItem("spx-timing-attrs-v1",JSON.stringify(settings));}catch(_){}
