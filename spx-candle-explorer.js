@@ -547,6 +547,9 @@
     "Such observations are price-level references, NOT genuine wick measurements. "+
     "First archived non-flat day: "+(firstWickDate||"unavailable")+
     ". Candlestick pattern study begins in 1997 and excludes old close-only bars.";
+  // Provide the second chart's original daily time axis to optional
+  // independently loaded timing overlays; no primary chart is affected.
+  window.SPX_SECONDARY_CHART={chart,candles,full,surface};
   paintTheme();render();setRange("6M");
   const b=full.at(-1);get("candle-explorer-crosshair").textContent=b.time+" · O "+b.open.toFixed(2)+" H "+b.high.toFixed(2)+" L "+b.low.toFixed(2)+" C "+b.close.toFixed(2);
 })();
