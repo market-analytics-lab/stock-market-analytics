@@ -322,18 +322,76 @@ const historicalBackcast={
 console.log("Pre-1997 retrospective candle suggestions:",JSON.stringify(historicalBackcast.counts),
   "total",historicalCandidates.length);
 
+/*
+ * LIVE FORWARD TRANSFER OF THE IDENTICAL RULESET USED FOR 1962–1996 GUESSES.
+ * Uses unchanged 8 leading training candidates per class, vote thresholds,
+ * nonflat OHLC lookback, tie-breaking and 10-session/family cooldown.
+ * Only scans COMPLETE EXISTING daily bars strictly after the most recent
+ * human-entered permanent label. No lookahead or extrapolated future candles.
+ */
+const lastManualTurn=turns.latest; // canonical chronological human label
+function originalForwardCandidates(){
+  const scores=[];
+  const ruleLookup=new Map(candidates.map(item=>[item.id,item]));
+  for(const code of codes){
+    const best=summary[code].leaders.slice(0,8);
+    if(best.length<MIN_VOTES[code])continue;
+    const rules=best.map(x=>ruleLookup.get(x.id)).filter(Boolean);
+    for(let i=warmup;i<N;i++){
+      if(daily[i].time<=lastManualTurn.date||!completeRange[i])continue;
+      let votes=0;
+      for(const rule of rules)
+        if(isBit(rule.a.bits,i)&&(!rule.b||isBit(rule.b.bits,i)))votes++;
+      if(votes>=MIN_VOTES[code])
+        scores.push({index:i,date:daily[i].time,code,votes,outOf:rules.length});
+    }
+  }
+  // Match historical backcast's single label per date and cooldown logic.
+  const one=new Map();
+  for(const item of scores){
+    const prev=one.get(item.date);
+    if(!prev||item.votes>prev.votes||
+      (item.votes===prev.votes&&item.code<prev.code))one.set(item.date,item);
+  }
+  const lastPerCode=Object.fromEntries(codes.map(code=>[code,-Infinity]));
+  let lastAny=-Infinity;
+  const accepted=[];
+  for(const item of [...one.values()].sort((a,b)=>a.index-b.index)){
+    if(item.index-lastPerCode[item.code]<familyCooldown[item.code]||
+       item.index-lastAny<10)continue;
+    accepted.push({date:item.date,code:item.code,votes:item.votes,outOf:item.outOf});
+    lastPerCode[item.code]=item.index;lastAny=item.index;
+  }
+  return accepted;
+}
+const forwardWatch={
+  lastManualDate:lastManualTurn.date,lastManualCode:lastManualTurn.code,
+  asOf:daily.at(-1).time,
+  rulesFrom:historicalBackcast.sourceRulesFrom,
+  sameHistoricalVoteThresholds:true,
+  chosenTopRulesPerType:historicalBackcast.chosenTopRulesPerType,
+  minimumAgreeingRules:MIN_VOTES,signalLeadTradingDays:[1,3],
+  note:"Identical rules and cooldowns as 1962–1996 historical backcast, applied only to completed daily SPX candles AFTER last manual label. Hypothetical precursor setups, not independently verified highs/lows or forecast dates.",
+  candidates:originalForwardCandidates()
+};
+forwardWatch.counts=Object.fromEntries(codes.map(code=>[
+  code,forwardWatch.candidates.filter(x=>x.code===code).length
+]));
+console.log("Forward transfer after",lastManualTurn.date,
+  JSON.stringify(forwardWatch.counts),JSON.stringify(forwardWatch.candidates));
+
 const latestMatches=Object.fromEntries(codes.map(code=>[
   code,(summary[code].leaders||[]).slice(0,10).filter(x=>x.lastBarMatch)
     .map(x=>({id:x.id,name:x.name,train:x.train,test:x.test}))
 ]));
 const payload={
-  symbol:"SPX",version:"2026-11-23-historical-backcast-v3",asOf:long.asOf,
+  symbol:"SPX",version:"2026-12-01-forward-transfer-v4",asOf:long.asOf,
   barCount:N,dateStart:daily[0].time,dateEnd:daily.at(-1).time,
   studyStart:TRAIN_START,splitDate:TEST_START,
   trainCount,testCount,leadSessions:forward,embargoSessions:forward,
   candidatesGenerated:candidates.length,atomicCount:atomic.length,
   labels:codes,counts:turns.counts,analysis:summary,latestMatches,signals:selectedSignals,
-  historicalBackcast,
+  historicalBackcast,forwardWatch,
   selectedEvents:codes.map(code=>({code,dates:labeled[code]})),
   excludedEarlyWicks:"OHLC flat observations excluded; study begins 1997 with reliable high/low records.",
   caution:"Thousands of correlated patterns fit to user-defined turning points; descriptive holdout counts are not calibrated probabilities or trading evidence."
