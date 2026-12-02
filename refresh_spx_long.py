@@ -4,6 +4,7 @@ Does not overwrite old history, infer missing sessions, or synthesize OHLC.
 Runs after the regular 3:30 PM CT SPX refresh.
 """
 from __future__ import annotations
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -42,15 +43,16 @@ def main():
     if not archive.exists():return
     old=load_old(archive)
     new=merge_into(old,read_ohlc(ROOT/"spx-ohlc-data.js"))
-    if new["asOf"]==old["asOf"]:return
+    if new["daily"]==old["daily"]:return  # Apply vendor corrections on the same date.
     archive.write_text(
         "/* Genuine historic ^GSPC data from Yahoo; older OHLC may be close-only placeholders. */\n"+
         "window.SPX_LONG_OHLC = "+json.dumps(new,separators=(",",":"))+";\n",
         encoding="utf-8")
     html_path=ROOT/"index.html"
     html=html_path.read_text(encoding="utf-8")
+    revision=hashlib.sha256(json.dumps(new["daily"][-5:],separators=(",",":")).encode("utf-8")).hexdigest()[:10]
     updated,n=re.subn(r'(src="\./spx-long-ohlc\.js)(?:\?[^"]*)?(")',
-      lambda m:m.group(1)+"?asof="+new["asOf"]+m.group(2),html,count=1)
+      lambda m:m.group(1)+"?asof="+new["asOf"]+"-"+revision+m.group(2),html,count=1)
     if n!=1:raise ValueError("Missing historical dataset script tag")
     html_path.write_text(updated,encoding="utf-8")
     print("Deep SPX browser updated:",len(new["daily"]),new["firstDate"],new["asOf"])
