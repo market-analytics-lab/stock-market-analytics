@@ -234,9 +234,10 @@ def main() -> int:
             print(f"Warning: historical archive unavailable: {exc}", file=sys.stderr)
 
     if not fresh["daily"]:
-        # Never overwrite good chart data with empty or fabricated candles.
-        print("No fresh daily SPX source; retaining the previous chart.")
-        return 0
+        # Preserve existing prices but mark the workflow FAILED so it is
+        # diagnosable, not falsely reported as a successful daily refresh.
+        print("ERROR: Neither Yahoo nor the verified archive supplied daily SPX prices.", file=sys.stderr)
+        return 1
 
     updated = prepare_ohlc(previous, fresh)
     if updated["asOf"] < previous["asOf"]:
