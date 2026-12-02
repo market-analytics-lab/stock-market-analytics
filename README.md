@@ -245,7 +245,7 @@ The data is a **daily updated snapshot, not live streaming or licensed real-time
 - **What:** The workflow fetches genuine Yahoo ^GSPC daily OHLC, attempts the recent 1-minute, 5-minute and hourly snapshots, and preserves validated existing bars when a source is temporarily unavailable. It updates the reconstructed historical chart's latest monthly average using actual daily closes.
 - **Publishing:** Only when fresh daily bars arrive, the workflow commits updated datasets and a date-versioned HTML reference to `main`, then explicitly requests a GitHub Pages rebuild. Data files are versioned in HTML to prevent stale browser-cache data.
 - **No market session:** Weekends and holidays typically produce no new price observations and therefore no chart data commit.
-- **Timing is best-effort:** GitHub may start scheduled jobs late and Yahoo's data may not be available at exactly 3:30 p.m. The viewer shows each series' latest source date; it is not real-time.
+- **Timing is best-effort:** GitHub can delay or skip scheduled runs, and Yahoo's completed OHLC bars may not be published promptly; three daily attempts reduce but cannot eliminate those risks. The viewer shows each series' latest source date; it is not real-time.
 - **Manual run:** Go to the repository's **Actions** tab → **Refresh SPX chart after each market close** → **Run workflow**. Offline tests run before the dataset changes.
 
 ## Files
