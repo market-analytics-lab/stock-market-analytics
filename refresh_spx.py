@@ -56,6 +56,13 @@ def read_monthly(path: Path) -> list[list]:
     return monthly
 
 
+def completed_daily_session(day: str, now: datetime | None = None) -> bool:
+    """Never publish the current session before a post-close safety buffer."""
+    current = now or datetime.now(NEW_YORK)
+    today = current.date().isoformat()
+    return day < today or (day == today and (current.hour, current.minute) >= (16, 20))
+
+
 def yahoo_bars(interval: str, period: str) -> list[list]:
     params = urllib.parse.urlencode({
         "range": period,
@@ -86,6 +93,8 @@ def yahoo_bars(interval: str, period: str) -> list[list]:
                 if values is None:
                     continue
                 date_key = datetime.fromtimestamp(timestamp, NEW_YORK).strftime("%Y-%m-%d")
+                if interval == "1d" and not completed_daily_session(date_key):
+                    continue
                 key = date_key if interval == "1d" else int(timestamp)
                 found[key] = [key, *values]
             time.sleep(1.0)  # Avoid hammering the shared chart-data endpoint.
@@ -217,7 +226,7 @@ def main() -> int:
 
     if not fresh["daily"]:
         try:
-            fresh["daily"] = archive_daily_rows()
+            fresh["daily"] = [row for row in archive_daily_rows() if completed_daily_session(row[0])]
             print(f"Archived Yahoo daily fallback: {len(fresh['daily'])} bars")
         except (OSError, RuntimeError, ValueError, KeyError) as exc:
             print(f"Warning: historical archive unavailable: {exc}", file=sys.stderr)
@@ -230,8 +239,11 @@ def main() -> int:
     updated = prepare_ohlc(previous, fresh)
     if updated["asOf"] < previous["asOf"]:
         raise ValueError("Refusing to replace existing SPX chart with older prices")
-    if updated["asOf"] == previous["asOf"]:
-        print(f"SPX daily data unchanged ({updated['asOf']}); nothing to publish")
+    # An already-published day's OHLC may be corrected after the first download.
+    # Update the bar even when its date did not advance; don't freeze early quotes.
+    relevant = ("daily", "oneMinute", "fiveMinute", "oneHour")
+    if all(updated.get(key, []) == previous.get(key, []) for key in relevant):
+        print(f"SPX price data unchanged ({updated['asOf']}); nothing to publish")
         return 0
 
     new_history = prepare_monthly(history, updated["daily"], updated["asOf"])
