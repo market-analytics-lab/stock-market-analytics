@@ -1,9 +1,15 @@
-name: Refresh SPX chart at 3:30 PM Central
+name: Refresh SPX chart after each market close
 
 on:
   schedule:
-    # GitHub understands America/Chicago, including daylight saving time.
-    - cron: '30 15 * * *'
+    # NYSE daily data can be posted well after the 4 PM Eastern close.
+    # Three independently scheduled attempts make skipped/delayed runs less likely.
+    # Central Time, automatically adjusted for daylight saving time.
+    - cron: '23 16 * * 1-5'   # 4:23 PM CT, Monday-Friday
+      timezone: America/Chicago
+    - cron: '17 19 * * 1-5'   # 7:17 PM CT, Monday-Friday retry
+      timezone: America/Chicago
+    - cron: '41 7 * * 2-6'    # 7:41 AM CT, Tuesday-Saturday catch-up
       timezone: America/Chicago
   workflow_dispatch:
 
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out main branch
         uses: actions/checkout@v4
@@ -38,12 +44,18 @@ jobs:
         run: python refresh_spx_long.py
 
       - name: Recompute historical candlestick study on newly completed SPX candles
+        id: base_model
+        continue-on-error: true
         run: node generate_spx_candle_report.cjs
 
       - name: Recompute expanded candle-shape, reversal, wick and volatility models
+        id: expanded_model
+        continue-on-error: true
         run: node spx-candle-advanced.cjs
 
       - name: Refresh VIX volatility and S&P 500 market breadth context
+        id: market_context
+        continue-on-error: true
         run: python refresh_context.py
 
       - name: Commit changed datasets
@@ -69,3 +81,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Report any model-generation problems after publishing candles
+        if: always()
+        shell: bash
+        run: |
+          if [[ "${{ steps.base_model.outcome }}" == "failure" ||
+                "${{ steps.expanded_model.outcome }}" == "failure" ||
+                "${{ steps.market_context.outcome }}" == "failure" ]]; then
+            echo "The SPX price-data publish was attempted, but one or more research-model updates failed. Check earlier steps." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
