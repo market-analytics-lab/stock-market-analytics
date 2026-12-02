@@ -21,7 +21,7 @@ Weekly/monthly candles are aggregated from **actual daily OHLC** bars. The 15-mi
 
 ## Second chart: historical SPX candles and pattern exploration
 
-The separate [SPX Candlestick Pattern Explorer](https://market-analytics-lab.github.io/stock-market-analytics/#candle-explorer) now includes **17,549 actual archived daily index records** from **March 4, 1957 through November 20, 2026** (automatically extended as the daily SPX feed updates). The normal 1871+ history remains a monthly index-level line on the main chart; no monthly observations are converted into synthetic candles.
+The separate [SPX Candlestick Pattern Explorer](https://market-analytics-lab.github.io/stock-market-analytics/#candle-explorer) now includes **daily S&P 500 index records beginning March 4, 1957**, with the last trading date automatically extended by the refreshed daily SPX feed. The normal 1871+ history remains a monthly index-level line on the main chart; no monthly observations are converted into synthetic candles.
 
 ### Adjustable Fabian timing and Coppock Curve
 
@@ -39,7 +39,7 @@ Calculation unit tests and interactive control tests: `node spx-timing-test.cjs`
 
 - **1957–December 2018**: Yahoo Finance daily S&P 500 history from [vijinho/sp500](https://github.com/vijinho/sp500), cross-checked for valid OHLC.
 - **2018–November 2024 bridge**: separately downloaded authentic Yahoo `^GSPC` daily OHLC using an explicit date-range query. The historical archive has no multi-year missing segment.
-- **November 2024 onward**: the repo's existing `^GSPC` daily updates, merged into the long archive by `refresh_spx_long.py` on the scheduled 3:30 PM America/Chicago workflow.
+- **November 2024 onward**: the repo's existing `^GSPC` daily updates, merged into the long archive by `refresh_spx_long.py` on the scheduled weekday after-close workflow.
 - **Data-quality limitation:** 1,255 older records report zero OHLC range. The earliest non-flat record in this dataset is January 2, 1962. Those older identical-value records are useful for price-level studies but **not** credible evidence of a zero wick. A separate line depicts legacy price levels where OHLC is flat; the explorer flags the data-quality issue.
 - All historical bars are distinct dated observations; there is no price interpolation, inferring opening prices from prior closes, or guessing a missing high/low. Daily OHLC from public vendors is not an official licensed S&P index market feed and should be cross-validated for high-stakes research.
 
@@ -74,7 +74,7 @@ The **Latest JL** readout on the second chart separates:
 - **Today's latest completed SPX candle** and whether enough frozen rules matched to constitute a new setup (initial November 20 OHLC: **no new JL setup**).
 - **Independent original time-gap watch window** (November 23–December 7, 2026 based on the October 6 JH; unverified).
 
-These dates are updated from the generated SPX model after the existing 3:30 PM America/Chicago daily refresh. **A setup is not a known future JL date**; its trigger date only suggests a possibility one to three subsequent trading sessions later. No future date is falsely marked as a confirmed JL.
+These dates are updated from the generated SPX model after the scheduled post-close daily refresh. **A setup is not a known future JL date**; its trigger date only suggests a possibility one to three subsequent trading sessions later. No future date is falsely marked as a confirmed JL.
 
 ### Delayed price-confirmed JL-like low dates
 
@@ -209,7 +209,7 @@ All four Brier skill results were nonpositive in the older era. The JL ranking p
 
 - `spx-vix-data.js`: historical month-end **VIX** closes starting 1990; initial archive from [datasets/finance-vix](https://github.com/datasets/finance-vix), originally sourced from [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data). The daily workflow attempts an official Cboe refresh. An independent analysis in `spx-pattern-context.js` reports next-three-month pivot frequencies conditional on the **preceding 60 months' VIX quartiles**. This is descriptive, not an independently trained backtest and not part of the 1871 model.
 - `spx-breadth-data.js`: dated advances, declines and a 20-session A/D comparison from [DeanFinancials current-constituent S&P 500 archive](https://github.com/DeanFinancials/deanfi-data). Its roughly two-year archive and changing/modern stock membership can create **survivorship/selection bias**. Treat it as short-term context only; it cannot validate 1871-era breadth.
-- The dashboard labels the *date of the last available observation* for all external sources. Missing or stale feeds are not replaced with synthetic values. The regular **3:30 p.m. America/Chicago** workflow includes these feeds while preserving prior data when retrieval fails.
+- The dashboard labels the *date of the last available observation* for all external sources. Missing or stale feeds are not replaced with synthetic values. The scheduled **after-close America/Chicago** workflow includes these feeds while preserving prior data when retrieval fails.
 
 
 ### Historical series: January 1871 onward
@@ -241,12 +241,12 @@ The data is a **daily updated snapshot, not live streaming or licensed real-time
 
 ## Automatic daily refresh
 
-- **When:** Every day at **3:30 p.m. America/Chicago (Central Time)**, using a time-zone-aware GitHub Actions schedule that follows daylight saving time.
+- **When:** **Weekdays at 4:23 p.m. and 7:17 p.m. Central Time**, plus a **7:41 a.m. Tuesday–Saturday catch-up run**, with an America/Chicago time-zone-aware GitHub Actions schedule that follows daylight saving time. The second evening run and next-morning run help recover from delayed market-data publication or skipped scheduler events.
 - **What:** The workflow fetches genuine Yahoo ^GSPC daily OHLC, attempts the recent 1-minute, 5-minute and hourly snapshots, and preserves validated existing bars when a source is temporarily unavailable. It updates the reconstructed historical chart's latest monthly average using actual daily closes.
 - **Publishing:** Only when fresh daily bars arrive, the workflow commits updated datasets and a date-versioned HTML reference to `main`, then explicitly requests a GitHub Pages rebuild. Data files are versioned in HTML to prevent stale browser-cache data.
 - **No market session:** Weekends and holidays typically produce no new price observations and therefore no chart data commit.
 - **Timing is best-effort:** GitHub may start scheduled jobs late and Yahoo's data may not be available at exactly 3:30 p.m. The viewer shows each series' latest source date; it is not real-time.
-- **Manual run:** Go to the repository's **Actions** tab → **Refresh SPX chart at 3:30 PM Central** → **Run workflow**. Offline tests run before the dataset changes.
+- **Manual run:** Go to the repository's **Actions** tab → **Refresh SPX chart after each market close** → **Run workflow**. Offline tests run before the dataset changes.
 
 ## Files
 
@@ -262,7 +262,7 @@ The data is a **daily updated snapshot, not live streaming or licensed real-time
 | `build_ohlc.py` | Validate SPX data and parse historical archive fallback |
 | `refresh_spx.py` | Fetch current OHLC, extend daily candles, and maintain the monthly historical series |
 | `refresh_spx_test.py` | Offline regression tests for the refresher |
-| `.github/workflows/refresh-spx.yml` | Daily 3:30 p.m. Central GitHub Actions schedule and GitHub Pages rebuild |
+| `.github/workflows/refresh-spx.yml` | Weekday after-close GitHub Actions retries, next-morning catch-up and Pages rebuild |
 | `spx-preview.png` | README historical close preview |
 
 The older `chart.js` and `spx-data.js` files remain in the repository as an earlier chart version, but they are no longer used by the live viewer.
