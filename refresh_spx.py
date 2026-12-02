@@ -10,6 +10,7 @@ unavailable, previously verified observations remain intact.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -190,13 +191,14 @@ def render_monthly(data: dict) -> str:
     return "\n".join(lines + ["});", ""])
 
 
-def versioned_index(html: str, as_of: str) -> str:
-    # New URL per trading day bypasses browser/CDN caches of static JS datasets.
+def versioned_index(html: str, as_of: str, revision: str = "") -> str:
+    # Daily cache busters and optional file-content revision for corrected candles.
+    version = as_of + ("-" + revision if revision else "")
     updated = html
     for filename in ("spx-ohlc-data.js", "spx-history-data.js", "spx-candle-report.js", "spx-candle-advanced-data.js"):
         pattern = rf'(src="./{re.escape(filename)})(?:\?[^"]*)?(")'
         updated, count = re.subn(
-            pattern, lambda match: f"{match.group(1)}?asof={as_of}{match.group(2)}",
+            pattern, lambda match: f"{match.group(1)}?asof={version}{match.group(2)}",
             updated, count=1,
         )
         if count != 1 and filename not in ("spx-candle-report.js", "spx-candle-advanced-data.js"):
@@ -253,7 +255,8 @@ def main() -> int:
     json.loads(re.search(r"window\.SPX_OHLC = (\{.*\});", ohlc_content).group(1))
     if new_history["monthly"][-1][0] != updated["asOf"][:7] + "-01":
         raise ValueError("Monthly history is not aligned with the newest SPX day")
-    index_content = versioned_index(index_path.read_text(encoding="utf-8"), updated["asOf"])
+    revision = hashlib.sha256(ohlc_content.encode("utf-8")).hexdigest()[:10]
+    index_content = versioned_index(index_path.read_text(encoding="utf-8"), updated["asOf"], revision)
     ohlc_path.write_text(ohlc_content, encoding="utf-8")
     monthly_path.write_text(monthly_content, encoding="utf-8")
     index_path.write_text(index_content, encoding="utf-8")
