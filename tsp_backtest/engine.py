@@ -17,7 +17,7 @@ WEIGHT_TOLERANCE = Decimal("1e-28")
 
 Status = Literal[
     "posted", "g_only", "rejected_monthly_limit", "no_change",
-    "superseded", "outside_window",
+    "superseded", "outside_window", "blocked_unavailable",
 ]
 
 
@@ -120,11 +120,15 @@ def backtest(
     initial_value: Decimal = Decimal("10000"),
     initial_c_percent: int = 100,
     initial_unrestricted_used: int = 0,
+    processing_sessions: Iterable[date] | None = None,
+    unavailable_request_dates: Iterable[date] = (),
+    enforce_monthly_limit: bool = True,
 ) -> Backtest:
     """Value old holdings at each posting close, then buy target holdings.
 
     Supply a complete TSP business-session calendar for the valuation window.
     The first close initializes holdings and may have prior monthly usage.
+    Processing sessions may be a subset of valuation sessions.
     """
     sessions = _sessions(business_sessions)
     missing = [day.isoformat() for day in sessions if day not in prices]
@@ -135,6 +139,12 @@ def backtest(
                    if sessions[0] <= day <= sessions[-1] and day not in session_set)
     if extra:
         raise ValueError("Price dates absent from business sessions: " + ", ".join(extra))
+    processing = sessions if processing_sessions is None else tuple(processing_sessions)
+    if processing and not set(_sessions(processing)) <= session_set:
+        raise ValueError("Processing sessions must also be valuation sessions")
+    unavailable = set(unavailable_request_dates)
+    if unavailable.intersection(processing):
+        raise ValueError("Unavailable request dates cannot be processing sessions")
     if not initial_value.is_finite() or initial_value <= 0:
         raise ValueError("Initial value must be finite and positive")
     if type(initial_c_percent) is not int or not 0 <= initial_c_percent <= 100:
@@ -149,8 +159,11 @@ def backtest(
     pending: dict[date, int] = {}
     postings: dict[int, Posting] = {}
     for index, request in enumerate(ordered):
-        day = _posting_date(request, sessions)
         requested_day = request.requested_at.astimezone(EASTERN).date()
+        if sessions[0] <= requested_day <= sessions[-1] and requested_day in unavailable:
+            postings[index] = Posting(request, None, "blocked_unavailable")
+            continue
+        day = _posting_date(request, processing)
         if day is None or day == sessions[0] or requested_day < sessions[0]:
             postings[index] = Posting(request, day, "outside_window")
             continue
@@ -182,7 +195,7 @@ def backtest(
                 status: Status
                 if abs(change) <= WEIGHT_TOLERANCE:
                     status = "no_change"
-                elif used < UNRESTRICTED_LIMIT:
+                elif not enforce_monthly_limit or used < UNRESTRICTED_LIMIT:
                     status = "posted"
                     month_used[month] += 1
                 elif change < 0:
