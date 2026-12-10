@@ -1,0 +1,15 @@
+pair,event,first_close,last_close,paired_log_difference
+constrained,2008 financial crisis and early recovery,2008-05-01,2009-12-31,0.0
+constrained,2011 selloff and recovery,2011-01-03,2011-12-30,0.024235538061677
+constrained,2015–2016 corrections,2015-01-02,2016-12-30,0.03413890278964989
+constrained,Late 2018 selloff and recovery,2018-09-28,2019-06-28,-0.02791133143611232
+constrained,2020 pandemic selloff and recovery,2020-01-02,2020-12-31,-0.05509522378505709
+constrained,2022 bear market and 2023 recovery,2022-01-03,2023-12-29,-0.06407870079364206
+constrained,Outside the six windows,,,0.06089422734896023
+uncapped,2008 financial crisis and early recovery,2008-05-01,2009-12-31,0.0
+uncapped,2011 selloff and recovery,2011-01-03,2011-12-30,0.024235538061677
+uncapped,2015–2016 corrections,2015-01-02,2016-12-30,0.010341204724702801
+uncapped,Late 2018 selloff and recovery,2018-09-28,2019-06-28,-0.02791133143611232
+uncapped,2020 pandemic selloff and recovery,2020-01-02,2020-12-31,-0.05509522378505709
+uncapped,2022 bear market and 2023 recovery,2022-01-03,2023-12-29,-0.05272379644698603
+uncapped,Outside the six windows,,,0.07038661419056925

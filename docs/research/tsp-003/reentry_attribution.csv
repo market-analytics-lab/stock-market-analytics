@@ -1,0 +1,143 @@
+pair,row_kind,source_event,source_signal,original_weekly_reentry_signal,original_post,experimental_post,experimental_attempts,monthly_blocks,blackout_blocks,superseded,disposition,accelerated,unsuccessful,extra_weekly_exit_signal,extra_weekly_exit_post,lead_through,lead_right_censored,calendar_days_gained,xnys_sessions_gained,tsp_valuations_gained,extra_exposure_through,original_extra_window_return,experimental_extra_window_return,incremental_extra_window_return,uses_unrestricted_slot,later_same_month_cap_conflicts,linked_early_signals
+constrained,original_weekly_signal,2008 financial crisis and early recovery,2008-05-16,2008-05-16,2008-05-19,2008-05-19,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+constrained,original_weekly_signal,2008 financial crisis and early recovery,2009-05-29,2009-05-29,2009-06-01,2009-06-01,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+constrained,daily_signal,,2010-06-15,2010-06-18,2010-06-21,2010-06-16,1,0,0,0,accelerated,True,False,,,2010-06-21,False,5,3,3,2010-06-21,0.00039801742264944427,-0.0011099112071034317,-0.0015073286866739205,True,,
+constrained,original_weekly_signal,,2010-06-18,2010-06-18,2010-06-21,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-06-15
+constrained,daily_signal,,2010-07-26,2010-08-06,2010-08-09,2010-07-27,1,0,0,0,unsuccessful,True,True,2010-07-30,2010-08-02,2010-08-09,False,13,9,9,2010-08-02,0.0004342259921689588,0.011013380883168257,0.01057456314082772,True,,
+constrained,daily_signal,,2010-08-02,2010-08-06,2010-08-09,2010-08-03,1,0,0,0,accelerated,True,False,,,2010-08-09,False,6,4,4,2010-08-09,0.0004115595863452012,0.007058876089918763,0.006644581862210914,True,,
+constrained,original_weekly_signal,,2010-08-06,2010-08-06,2010-08-09,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-07-26|2010-08-02
+constrained,daily_signal,,2010-09-13,2010-09-17,2010-09-20,2010-09-14,1,0,0,0,accelerated,True,False,,,2010-09-20,False,6,4,4,2010-09-20,0.0003507279470475423,0.01948581770709708,0.019128380902285337,True,,
+constrained,original_weekly_signal,,2010-09-17,2010-09-17,2010-09-20,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-09-13
+constrained,daily_signal,2011 selloff and recovery,2011-06-27,2011-07-01,2011-07-05,2011-06-28,1,0,0,0,accelerated,True,False,,,2011-07-05,False,7,4,4,2011-07-05,0.0004971050938651383,0.032076270383310485,0.0315634749252799,True,,
+constrained,original_weekly_signal,2011 selloff and recovery,2011-07-01,2011-07-01,2011-07-05,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2011-06-27
+constrained,daily_signal,2011 selloff and recovery,2011-10-27,2011-10-28,2011-10-31,2011-10-28,1,0,0,0,accelerated,True,False,,,2011-10-31,False,3,1,1,2011-10-31,0.00013791201213625708,-0.024725674811470685,-0.024860158309152502,True,,
+constrained,original_weekly_signal,2011 selloff and recovery,2011-10-28,2011-10-28,2011-10-31,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2011-10-27
+constrained,daily_signal,2011 selloff and recovery,2011-11-08,2011-12-23,2011-12-27,2011-11-09,1,0,0,0,unsuccessful,True,True,2011-11-11,2011-11-14,2011-12-27,False,48,32,31,2011-11-14,0.00023939585192278397,0.018747272222295698,0.018503446721981398,True,,
+constrained,original_weekly_signal,2011 selloff and recovery,2011-12-23,2011-12-23,2011-12-27,2011-12-27,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,2011-11-08
+constrained,daily_signal,,2012-06-06,2012-06-08,2012-06-11,2012-06-07,1,0,0,0,accelerated,True,False,,,2012-06-11,False,4,2,2,2012-06-11,0.00015089675787537365,-0.00454046806435885,-0.004690657017298008,True,,
+constrained,original_weekly_signal,,2012-06-08,2012-06-08,2012-06-11,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2012-06-06
+constrained,daily_signal,,2012-11-19,2012-11-23,2012-11-26,2012-11-20,1,0,0,0,accelerated,True,False,,,2012-11-26,False,6,3,3,2012-11-26,0.00022141750055354375,0.013473729942320774,0.013249378797430017,True,,
+constrained,original_weekly_signal,,2012-11-23,2012-11-23,2012-11-26,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2012-11-19
+constrained,daily_signal,,2014-10-21,2014-10-24,2014-10-27,2014-10-22,1,0,0,0,accelerated,True,False,,,2014-10-27,False,5,3,3,2014-10-27,0.000329733740004946,0.017936776910102818,0.017601239447586098,True,,
+constrained,original_weekly_signal,,2014-10-24,2014-10-24,2014-10-27,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2014-10-21
+constrained,daily_signal,2015–2016 corrections,2015-08-10,2015-08-14,2015-08-17,2015-08-11,1,0,0,0,accelerated,True,False,,,2015-08-17,False,6,4,4,2015-08-17,0.00033796800118964735,0.009393278922214601,0.00905225154966245,True,,
+constrained,original_weekly_signal,2015–2016 corrections,2015-08-14,2015-08-14,2015-08-17,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2015-08-10
+constrained,original_weekly_signal,2015–2016 corrections,2015-10-23,2015-10-23,2015-10-26,2015-10-26,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+constrained,daily_signal,2015–2016 corrections,2015-11-18,2015-11-20,2015-11-23,2015-11-19,1,0,0,0,accelerated,True,False,,,2015-11-23,False,4,2,2,2015-11-23,0.00022851305212785977,0.002764730045900234,0.0025356375674927363,True,,
+constrained,original_weekly_signal,2015–2016 corrections,2015-11-20,2015-11-20,2015-11-23,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2015-11-18
+constrained,daily_signal,2015–2016 corrections,2015-12-16,2015-12-24,2015-12-28,2015-12-17,1,0,0,0,unsuccessful,True,True,2015-12-18,2015-12-21,2015-12-28,False,11,6,6,2015-12-21,0.00023484889151323206,-0.009972488433875933,-0.010204940706376314,True,2015-12-24,
+constrained,daily_signal,2015–2016 corrections,2015-12-23,2015-12-24,2015-12-28,,1,1,0,0,blocked,False,False,,,,False,,,,,,,,False,,
+constrained,original_weekly_signal,2015–2016 corrections,2015-12-24,2015-12-24,2015-12-28,,0,0,0,0,unfilled,False,False,,,,False,,,,,,,,False,,2015-12-16
+constrained,original_weekly_signal,2015–2016 corrections,2016-03-11,2016-03-11,2016-03-14,2016-03-14,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+constrained,daily_signal,2015–2016 corrections,2016-11-07,2016-11-11,2016-11-14,2016-11-08,1,0,0,0,accelerated,True,False,,,2016-11-14,False,6,4,3,2016-11-14,0.00031045438632415403,0.0118347622335053,0.011520731185650899,True,,
+constrained,original_weekly_signal,2015–2016 corrections,2016-11-11,2016-11-11,2016-11-14,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2016-11-07
+constrained,daily_signal,,2018-03-26,2018-03-29,2018-04-02,2018-03-27,1,0,0,0,accelerated,True,False,,,2018-04-02,False,6,3,3,2018-04-02,0.0004796193740647422,-0.011586923599992414,-0.012060758400662284,True,,
+constrained,original_weekly_signal,,2018-03-29,2018-03-29,2018-04-02,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-03-26
+constrained,original_weekly_signal,,2018-04-13,2018-04-13,2018-05-01,2018-04-16,1,0,0,0,moved,False,False,,,,False,,,,,,,,False,,
+constrained,daily_signal,Late 2018 selloff and recovery,2018-10-16,2018-10-19,2018-10-22,2018-10-17,1,0,0,0,accelerated,True,False,,,2018-10-22,False,5,3,3,2018-10-22,0.0004152954575486242,-0.018860257087866608,-0.01926755081908198,True,,
+constrained,original_weekly_signal,Late 2018 selloff and recovery,2018-10-19,2018-10-19,2018-10-22,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-10-16
+constrained,daily_signal,Late 2018 selloff and recovery,2018-11-07,2018-11-09,2018-11-13,2018-11-08,1,0,0,0,accelerated,True,False,,,2018-11-13,False,5,3,2,2018-11-13,0.00043337625223754044,-0.02994788096620862,-0.030368096406637863,True,,
+constrained,original_weekly_signal,Late 2018 selloff and recovery,2018-11-09,2018-11-09,2018-11-13,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-11-07
+constrained,daily_signal,Late 2018 selloff and recovery,2018-12-03,2019-02-15,2019-02-19,2018-12-04,1,0,0,0,unsuccessful,True,True,2018-12-07,2018-12-10,2019-02-19,False,77,50,50,2018-12-10,0.0004950805289214765,-0.022598358599248358,-0.023082011673621887,True,,
+constrained,daily_signal,Late 2018 selloff and recovery,2019-02-12,2019-02-15,2019-02-19,2019-02-13,1,0,0,0,accelerated,True,False,,,2019-02-19,False,6,3,3,2019-02-19,0.00043005391255570446,0.010209780666617808,0.009775522752255218,True,,
+constrained,original_weekly_signal,Late 2018 selloff and recovery,2019-02-15,2019-02-15,2019-02-19,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-12-03|2019-02-12
+constrained,daily_signal,Late 2018 selloff and recovery,2019-03-11,2019-03-15,2019-03-18,2019-03-12,1,0,0,0,accelerated,True,False,,,2019-03-18,False,6,4,4,2019-03-18,0.00045409023332773494,0.015310907186798043,0.014850073680048,True,,
+constrained,original_weekly_signal,Late 2018 selloff and recovery,2019-03-15,2019-03-15,2019-03-18,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2019-03-11
+constrained,daily_signal,Late 2018 selloff and recovery,2019-06-04,2019-06-07,2019-06-10,2019-06-05,1,0,0,0,accelerated,True,False,,,2019-06-10,False,5,3,3,2019-06-10,0.0003091725306389978,0.021810213479876054,0.02149439547259424,True,,
+constrained,original_weekly_signal,Late 2018 selloff and recovery,2019-06-07,2019-06-07,2019-06-10,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2019-06-04
+constrained,daily_signal,2020 pandemic selloff and recovery,2020-03-02,2020-05-29,2020-06-01,2020-03-03,1,0,0,0,unsuccessful,True,True,2020-03-06,2020-03-09,2020-06-01,False,90,62,62,2020-03-09,0.00020121092392397886,-0.08512308743076404,-0.0853071336275135,True,,
+constrained,daily_signal,2020 pandemic selloff and recovery,2020-05-27,2020-05-29,2020-06-01,2020-05-28,1,0,0,0,accelerated,True,False,,,2020-06-01,False,4,2,2,2020-06-01,7.909226416816233e-05,0.008752759727900905,0.008672981497988978,True,,
+constrained,original_weekly_signal,2020 pandemic selloff and recovery,2020-05-29,2020-05-29,2020-06-01,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2020-03-02|2020-05-27
+constrained,daily_signal,2020 pandemic selloff and recovery,2020-06-29,2020-07-02,2020-07-06,2020-06-30,1,0,0,0,accelerated,True,False,,,2020-07-06,False,6,3,3,2020-07-06,0.00012160272390101538,0.0258871182693274,0.025762382769507434,True,,
+constrained,original_weekly_signal,2020 pandemic selloff and recovery,2020-07-02,2020-07-02,2020-07-06,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2020-06-29
+constrained,daily_signal,2022 bear market and 2023 recovery,2022-01-31,2022-02-04,2022-02-07,2022-02-01,1,0,0,0,accelerated,True,False,,,2022-02-07,False,6,4,4,2022-02-07,0.0003043013896430127,-0.013543081498691985,-0.013843170392347542,True,2022-02-17,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2022-02-04,2022-02-04,2022-02-07,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-01-31
+constrained,daily_signal,2022 bear market and 2023 recovery,2022-02-16,2022-03-25,2022-03-28,,1,1,0,0,blocked,False,False,,,,False,,,,,,,,False,,
+constrained,daily_signal,2022 bear market and 2023 recovery,2022-03-22,2022-03-25,2022-03-28,2022-03-23,1,0,0,0,accelerated,True,False,,,2022-03-28,False,5,3,3,2022-03-28,0.0002737524920403487,0.02686982866539752,0.02658879742380205,True,,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2022-03-25,2022-03-25,2022-03-28,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-03-22
+constrained,daily_signal,2022 bear market and 2023 recovery,2022-08-16,2022-12-02,2022-12-05,2022-08-17,1,0,0,0,unsuccessful,True,True,2022-08-19,2022-08-22,2022-12-05,False,110,76,74,2022-08-22,0.0003942150413631603,-0.03154766838264863,-0.031929296415104814,True,,
+constrained,daily_signal,2022 bear market and 2023 recovery,2022-11-30,2022-12-02,2022-12-05,2022-12-01,1,0,0,0,accelerated,True,False,,,2022-12-05,False,4,2,2,2022-12-05,0.0004306983132922812,-0.018984778561606887,-0.01940711826179795,True,,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2022-12-02,2022-12-02,2022-12-05,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-08-16|2022-11-30
+constrained,daily_signal,2022 bear market and 2023 recovery,2023-01-11,2023-01-13,2023-01-17,2023-01-12,1,0,0,0,accelerated,True,False,,,2023-01-17,False,5,2,2,2023-01-17,0.0005504821064342666,0.0019953093874400182,0.0014440323670265915,True,,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2023-01-13,2023-01-13,2023-01-17,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2023-01-11
+constrained,daily_signal,2022 bear market and 2023 recovery,2023-03-16,2023-03-24,2023-03-27,2023-03-17,1,0,0,0,unsuccessful,True,True,2023-03-17,2023-03-20,2023-03-27,False,10,6,6,2023-03-20,0.00033957029968517807,0.00892889706735631,0.00858641107748833,True,2023-03-21,
+constrained,daily_signal,2022 bear market and 2023 recovery,2023-03-20,2023-03-24,2023-03-27,2023-04-03,2,1,0,0,not_accelerated,False,False,,,,False,,,,,,,,False,,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2023-03-24,2023-03-24,2023-03-27,,0,0,0,0,unfilled,False,False,,,,False,,,,,,,,False,,2023-03-16|2023-03-20
+constrained,daily_signal,2022 bear market and 2023 recovery,2023-11-02,2023-11-03,2023-11-06,2023-11-03,1,0,0,0,accelerated,True,False,,,2023-11-06,False,3,1,1,2023-11-06,0.00041507973457333727,0.0017858856000059038,0.0013702371077775675,True,,
+constrained,original_weekly_signal,2022 bear market and 2023 recovery,2023-11-03,2023-11-03,2023-11-06,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2023-11-02
+constrained,daily_signal,,2025-05-12,2025-05-16,2025-05-19,2025-05-13,1,0,0,0,accelerated,True,False,,,2025-05-19,False,6,4,4,2025-05-19,0.0007030393334767394,0.013657368010353011,0.012945227672641594,True,,
+constrained,original_weekly_signal,,2025-05-16,2025-05-16,2025-05-19,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2025-05-12
+constrained,daily_signal,,2026-04-08,2026-04-10,2026-04-13,2026-04-09,1,0,0,0,accelerated,True,False,,,2026-04-13,False,4,2,2,2026-04-13,0.000479480747586193,0.00912049441094715,0.008636872449302158,True,,
+constrained,original_weekly_signal,,2026-04-10,2026-04-10,2026-04-13,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2026-04-08
+constrained,daily_signal,,2026-12-01,,,2026-12-02,1,0,0,0,accelerated,True,False,,,2026-12-03,True,1,1,1,2026-12-03,0.00013698697156052622,0.0007062506947584497,0.0005691857521654789,True,,
+uncapped,original_weekly_signal,2008 financial crisis and early recovery,2008-05-16,2008-05-16,2008-05-19,2008-05-19,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+uncapped,original_weekly_signal,2008 financial crisis and early recovery,2009-05-29,2009-05-29,2009-06-01,2009-06-01,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+uncapped,daily_signal,,2010-06-15,2010-06-18,2010-06-21,2010-06-16,1,0,0,0,accelerated,True,False,,,2010-06-21,False,5,3,3,2010-06-21,0.00039801742264944427,-0.0011099112071034317,-0.0015073286866739205,False,,
+uncapped,original_weekly_signal,,2010-06-18,2010-06-18,2010-06-21,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-06-15
+uncapped,daily_signal,,2010-07-26,2010-08-06,2010-08-09,2010-07-27,1,0,0,0,unsuccessful,True,True,2010-07-30,2010-08-02,2010-08-09,False,13,9,9,2010-08-02,0.0004342259921689588,0.011013380883168257,0.01057456314082772,False,,
+uncapped,daily_signal,,2010-08-02,2010-08-06,2010-08-09,2010-08-03,1,0,0,0,accelerated,True,False,,,2010-08-09,False,6,4,4,2010-08-09,0.0004115595863452012,0.007058876089918763,0.006644581862210914,False,,
+uncapped,original_weekly_signal,,2010-08-06,2010-08-06,2010-08-09,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-07-26|2010-08-02
+uncapped,daily_signal,,2010-09-13,2010-09-17,2010-09-20,2010-09-14,1,0,0,0,accelerated,True,False,,,2010-09-20,False,6,4,4,2010-09-20,0.0003507279470475423,0.01948581770709708,0.019128380902285337,False,,
+uncapped,original_weekly_signal,,2010-09-17,2010-09-17,2010-09-20,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2010-09-13
+uncapped,daily_signal,2011 selloff and recovery,2011-06-27,2011-07-01,2011-07-05,2011-06-28,1,0,0,0,accelerated,True,False,,,2011-07-05,False,7,4,4,2011-07-05,0.0004971050938651383,0.032076270383310485,0.0315634749252799,False,,
+uncapped,original_weekly_signal,2011 selloff and recovery,2011-07-01,2011-07-01,2011-07-05,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2011-06-27
+uncapped,daily_signal,2011 selloff and recovery,2011-10-27,2011-10-28,2011-10-31,2011-10-28,1,0,0,0,accelerated,True,False,,,2011-10-31,False,3,1,1,2011-10-31,0.00013791201213625708,-0.024725674811470685,-0.024860158309152502,False,,
+uncapped,original_weekly_signal,2011 selloff and recovery,2011-10-28,2011-10-28,2011-10-31,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2011-10-27
+uncapped,daily_signal,2011 selloff and recovery,2011-11-08,2011-12-23,2011-12-27,2011-11-09,1,0,0,0,unsuccessful,True,True,2011-11-11,2011-11-14,2011-12-27,False,48,32,31,2011-11-14,0.00023939585192278397,0.018747272222295698,0.018503446721981398,False,,
+uncapped,original_weekly_signal,2011 selloff and recovery,2011-12-23,2011-12-23,2011-12-27,2011-12-27,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,2011-11-08
+uncapped,daily_signal,,2012-06-06,2012-06-08,2012-06-11,2012-06-07,1,0,0,0,accelerated,True,False,,,2012-06-11,False,4,2,2,2012-06-11,0.00015089675787537365,-0.00454046806435885,-0.004690657017298008,False,,
+uncapped,original_weekly_signal,,2012-06-08,2012-06-08,2012-06-11,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2012-06-06
+uncapped,daily_signal,,2012-11-19,2012-11-23,2012-11-26,2012-11-20,1,0,0,0,accelerated,True,False,,,2012-11-26,False,6,3,3,2012-11-26,0.00022141750055354375,0.013473729942320774,0.013249378797430017,False,,
+uncapped,original_weekly_signal,,2012-11-23,2012-11-23,2012-11-26,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2012-11-19
+uncapped,daily_signal,,2014-10-21,2014-10-24,2014-10-27,2014-10-22,1,0,0,0,accelerated,True,False,,,2014-10-27,False,5,3,3,2014-10-27,0.000329733740004946,0.017936776910102818,0.017601239447586098,False,,
+uncapped,original_weekly_signal,,2014-10-24,2014-10-24,2014-10-27,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2014-10-21
+uncapped,daily_signal,2015–2016 corrections,2015-08-10,2015-08-14,2015-08-17,2015-08-11,1,0,0,0,accelerated,True,False,,,2015-08-17,False,6,4,4,2015-08-17,0.00033796800118964735,0.009393278922214601,0.00905225154966245,False,,
+uncapped,original_weekly_signal,2015–2016 corrections,2015-08-14,2015-08-14,2015-08-17,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2015-08-10
+uncapped,original_weekly_signal,2015–2016 corrections,2015-10-23,2015-10-23,2015-10-26,2015-10-26,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+uncapped,daily_signal,2015–2016 corrections,2015-11-18,2015-11-20,2015-11-23,2015-11-19,1,0,0,0,accelerated,True,False,,,2015-11-23,False,4,2,2,2015-11-23,0.00022851305212785977,0.002764730045900234,0.0025356375674927363,False,,
+uncapped,original_weekly_signal,2015–2016 corrections,2015-11-20,2015-11-20,2015-11-23,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2015-11-18
+uncapped,daily_signal,2015–2016 corrections,2015-12-16,2015-12-24,2015-12-28,2015-12-17,1,0,0,0,unsuccessful,True,True,2015-12-18,2015-12-21,2015-12-28,False,11,6,6,2015-12-21,0.00023484889151323206,-0.009972488433875933,-0.010204940706376314,False,,
+uncapped,daily_signal,2015–2016 corrections,2015-12-23,2015-12-24,2015-12-28,2015-12-24,1,0,0,0,accelerated,True,False,,,2015-12-28,False,4,1,1,2015-12-28,0.0002347528052960233,-0.0021631855336517523,-0.002397375548312461,False,,
+uncapped,original_weekly_signal,2015–2016 corrections,2015-12-24,2015-12-24,2015-12-28,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2015-12-16|2015-12-23
+uncapped,original_weekly_signal,2015–2016 corrections,2016-03-11,2016-03-11,2016-03-14,2016-03-14,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+uncapped,daily_signal,2015–2016 corrections,2016-11-07,2016-11-11,2016-11-14,2016-11-08,1,0,0,0,accelerated,True,False,,,2016-11-14,False,6,4,3,2016-11-14,0.00031045438632415403,0.0118347622335053,0.011520731185650899,False,,
+uncapped,original_weekly_signal,2015–2016 corrections,2016-11-11,2016-11-11,2016-11-14,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2016-11-07
+uncapped,daily_signal,,2018-03-26,2018-03-29,2018-04-02,2018-03-27,1,0,0,0,accelerated,True,False,,,2018-04-02,False,6,3,3,2018-04-02,0.0004796193740647422,-0.011586923599992414,-0.012060758400662284,False,,
+uncapped,original_weekly_signal,,2018-03-29,2018-03-29,2018-04-02,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-03-26
+uncapped,original_weekly_signal,,2018-04-13,2018-04-13,2018-04-16,2018-04-16,1,0,0,0,unchanged,False,False,,,,False,,,,,,,,False,,
+uncapped,daily_signal,Late 2018 selloff and recovery,2018-10-16,2018-10-19,2018-10-22,2018-10-17,1,0,0,0,accelerated,True,False,,,2018-10-22,False,5,3,3,2018-10-22,0.0004152954575486242,-0.018860257087866608,-0.01926755081908198,False,,
+uncapped,original_weekly_signal,Late 2018 selloff and recovery,2018-10-19,2018-10-19,2018-10-22,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-10-16
+uncapped,daily_signal,Late 2018 selloff and recovery,2018-11-07,2018-11-09,2018-11-13,2018-11-08,1,0,0,0,accelerated,True,False,,,2018-11-13,False,5,3,2,2018-11-13,0.00043337625223754044,-0.02994788096620862,-0.030368096406637863,False,,
+uncapped,original_weekly_signal,Late 2018 selloff and recovery,2018-11-09,2018-11-09,2018-11-13,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-11-07
+uncapped,daily_signal,Late 2018 selloff and recovery,2018-12-03,2019-02-15,2019-02-19,2018-12-04,1,0,0,0,unsuccessful,True,True,2018-12-07,2018-12-10,2019-02-19,False,77,50,50,2018-12-10,0.0004950805289214765,-0.022598358599248358,-0.023082011673621887,False,,
+uncapped,daily_signal,Late 2018 selloff and recovery,2019-02-12,2019-02-15,2019-02-19,2019-02-13,1,0,0,0,accelerated,True,False,,,2019-02-19,False,6,3,3,2019-02-19,0.00043005391255570446,0.010209780666617808,0.009775522752255218,False,,
+uncapped,original_weekly_signal,Late 2018 selloff and recovery,2019-02-15,2019-02-15,2019-02-19,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2018-12-03|2019-02-12
+uncapped,daily_signal,Late 2018 selloff and recovery,2019-03-11,2019-03-15,2019-03-18,2019-03-12,1,0,0,0,accelerated,True,False,,,2019-03-18,False,6,4,4,2019-03-18,0.00045409023332773494,0.015310907186798043,0.014850073680048,False,,
+uncapped,original_weekly_signal,Late 2018 selloff and recovery,2019-03-15,2019-03-15,2019-03-18,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2019-03-11
+uncapped,daily_signal,Late 2018 selloff and recovery,2019-06-04,2019-06-07,2019-06-10,2019-06-05,1,0,0,0,accelerated,True,False,,,2019-06-10,False,5,3,3,2019-06-10,0.0003091725306389978,0.021810213479876054,0.02149439547259424,False,,
+uncapped,original_weekly_signal,Late 2018 selloff and recovery,2019-06-07,2019-06-07,2019-06-10,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2019-06-04
+uncapped,daily_signal,2020 pandemic selloff and recovery,2020-03-02,2020-05-29,2020-06-01,2020-03-03,1,0,0,0,unsuccessful,True,True,2020-03-06,2020-03-09,2020-06-01,False,90,62,62,2020-03-09,0.00020121092392397886,-0.08512308743076404,-0.0853071336275135,False,,
+uncapped,daily_signal,2020 pandemic selloff and recovery,2020-05-27,2020-05-29,2020-06-01,2020-05-28,1,0,0,0,accelerated,True,False,,,2020-06-01,False,4,2,2,2020-06-01,7.909226416816233e-05,0.008752759727900905,0.008672981497988978,False,,
+uncapped,original_weekly_signal,2020 pandemic selloff and recovery,2020-05-29,2020-05-29,2020-06-01,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2020-03-02|2020-05-27
+uncapped,daily_signal,2020 pandemic selloff and recovery,2020-06-29,2020-07-02,2020-07-06,2020-06-30,1,0,0,0,accelerated,True,False,,,2020-07-06,False,6,3,3,2020-07-06,0.00012160272390101538,0.0258871182693274,0.025762382769507434,False,,
+uncapped,original_weekly_signal,2020 pandemic selloff and recovery,2020-07-02,2020-07-02,2020-07-06,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2020-06-29
+uncapped,daily_signal,2022 bear market and 2023 recovery,2022-01-31,2022-02-04,2022-02-07,2022-02-01,1,0,0,0,accelerated,True,False,,,2022-02-07,False,6,4,4,2022-02-07,0.0003043013896430127,-0.013543081498691985,-0.013843170392347542,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2022-02-04,2022-02-04,2022-02-07,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-01-31
+uncapped,daily_signal,2022 bear market and 2023 recovery,2022-02-16,2022-03-25,2022-03-28,2022-02-17,1,0,0,0,unsuccessful,True,True,2022-02-18,2022-02-22,2022-03-28,False,39,26,26,2022-02-22,0.0002503979538910053,-0.017078715458396104,-0.01732477532399436,False,,
+uncapped,daily_signal,2022 bear market and 2023 recovery,2022-03-22,2022-03-25,2022-03-28,2022-03-23,1,0,0,0,accelerated,True,False,,,2022-03-28,False,5,3,3,2022-03-28,0.0002737524920403487,0.02686982866539752,0.02658879742380205,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2022-03-25,2022-03-25,2022-03-28,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-02-16|2022-03-22
+uncapped,daily_signal,2022 bear market and 2023 recovery,2022-08-16,2022-12-02,2022-12-05,2022-08-17,1,0,0,0,unsuccessful,True,True,2022-08-19,2022-08-22,2022-12-05,False,110,76,74,2022-08-22,0.0003942150413631603,-0.03154766838264863,-0.031929296415104814,False,,
+uncapped,daily_signal,2022 bear market and 2023 recovery,2022-11-30,2022-12-02,2022-12-05,2022-12-01,1,0,0,0,accelerated,True,False,,,2022-12-05,False,4,2,2,2022-12-05,0.0004306983132922812,-0.018984778561606887,-0.01940711826179795,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2022-12-02,2022-12-02,2022-12-05,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2022-08-16|2022-11-30
+uncapped,daily_signal,2022 bear market and 2023 recovery,2023-01-11,2023-01-13,2023-01-17,2023-01-12,1,0,0,0,accelerated,True,False,,,2023-01-17,False,5,2,2,2023-01-17,0.0005504821064342666,0.0019953093874400182,0.0014440323670265915,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2023-01-13,2023-01-13,2023-01-17,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2023-01-11
+uncapped,daily_signal,2022 bear market and 2023 recovery,2023-03-16,2023-03-24,2023-03-27,2023-03-17,1,0,0,0,unsuccessful,True,True,2023-03-17,2023-03-20,2023-03-27,False,10,6,6,2023-03-20,0.00033957029968517807,0.00892889706735631,0.00858641107748833,False,,
+uncapped,daily_signal,2022 bear market and 2023 recovery,2023-03-20,2023-03-24,2023-03-27,2023-03-21,1,0,0,0,accelerated,True,False,,,2023-03-27,False,6,4,4,2023-03-27,0.0006788319488229745,-0.00616507011733259,-0.006839259358396798,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2023-03-24,2023-03-24,2023-03-27,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2023-03-16|2023-03-20
+uncapped,daily_signal,2022 bear market and 2023 recovery,2023-11-02,2023-11-03,2023-11-06,2023-11-03,1,0,0,0,accelerated,True,False,,,2023-11-06,False,3,1,1,2023-11-06,0.00041507973457333727,0.0017858856000059038,0.0013702371077775675,False,,
+uncapped,original_weekly_signal,2022 bear market and 2023 recovery,2023-11-03,2023-11-03,2023-11-06,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2023-11-02
+uncapped,daily_signal,,2025-05-12,2025-05-16,2025-05-19,2025-05-13,1,0,0,0,accelerated,True,False,,,2025-05-19,False,6,4,4,2025-05-19,0.0007030393334767394,0.013657368010353011,0.012945227672641594,False,,
+uncapped,original_weekly_signal,,2025-05-16,2025-05-16,2025-05-19,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2025-05-12
+uncapped,daily_signal,,2026-04-08,2026-04-10,2026-04-13,2026-04-09,1,0,0,0,accelerated,True,False,,,2026-04-13,False,4,2,2,2026-04-13,0.000479480747586193,0.00912049441094715,0.008636872449302158,False,,
+uncapped,original_weekly_signal,,2026-04-10,2026-04-10,2026-04-13,,0,0,0,0,covered_by_daily,False,False,,,,False,,,,,,,,False,,2026-04-08
+uncapped,daily_signal,,2026-12-01,,,2026-12-02,1,0,0,0,accelerated,True,False,,,2026-12-03,True,1,1,1,2026-12-03,0.00013698697156052622,0.0007062506947584497,0.0005691857521654789,False,,

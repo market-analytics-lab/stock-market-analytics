@@ -284,3 +284,5 @@ The Python C/G backtest foundation has an [offline replay and data guide](docs/t
 [TSP-001 results](docs/tsp-001-results.md) report the preregistered 39-week Fabian portfolio benchmark, with reproducible data, transaction ledgers, and charts.
 
 [TSP-002 results](docs/tsp-002-results.md) compare two-week exit confirmation with the frozen original Fabian rule, including whipsaw costs and starting-date sensitivity.
+
+[TSP-003 results](docs/tsp-003-results.md) examine earlier daily reentry with frozen weekly exits, including false recoveries, TSP slot conflicts, and paired return attribution.

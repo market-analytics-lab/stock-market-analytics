@@ -6,13 +6,29 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal, localcontext
 from itertools import groupby
-from typing import Mapping
+from typing import Mapping, Protocol
 
 from .engine import ARITHMETIC, EASTERN, Backtest, Reallocation, SharePrices, backtest
 
 WEEKS = 39
 RELEASE_LAG = timedelta(minutes=30)
 STEP_LAG = timedelta(minutes=1)
+
+
+class FabianTarget(Protocol):
+    @property
+    def close_session(self) -> date: ...
+
+    @property
+    def calculated_at(self) -> datetime: ...
+
+    @property
+    def target(self) -> int: ...
+
+    @property
+    def changed(self) -> bool: ...
+
+    def request(self, when: datetime) -> Reallocation: ...
 
 
 @dataclass(frozen=True)
@@ -97,7 +113,7 @@ def _retry_date(status: str, when: date, processing: tuple[date, ...]) -> date |
 
 
 def replay_fabian(
-    weeks: tuple[FabianWeek, ...],
+    weeks: tuple[FabianTarget, ...],
     prices: Mapping[date, SharePrices],
     valuations: tuple[date, ...],
     processing: tuple[date, ...],
@@ -122,7 +138,7 @@ def replay_fabian(
             initial_c_percent=warmup[-1].target, processing_sessions=processing,
             unavailable_request_dates=unavailable, enforce_monthly_limit=enforce_monthly_limit,
         )
-        candidates: list[tuple[datetime, FabianWeek, str]] = []
+        candidates: list[tuple[datetime, FabianTarget, str]] = []
         for posting in result.postings:
             request = posting.request
             if posting.status == "blocked_unavailable":
