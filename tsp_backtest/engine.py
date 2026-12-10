@@ -101,7 +101,7 @@ def _sessions(days: Iterable[date]) -> tuple[date, ...]:
     return result
 
 
-def _posting_date(request: Reallocation, sessions: tuple[date, ...]) -> date | None:
+def _posting_date(request: Reallocation, sessions: tuple[date, ...], lag: int = 0) -> date | None:
     local_request = request.requested_at.astimezone(EASTERN)
     if local_request.time() < NOON:
         index = bisect_left(sessions, local_request.date())
@@ -109,6 +109,7 @@ def _posting_date(request: Reallocation, sessions: tuple[date, ...]) -> date | N
         index = bisect_right(sessions, local_request.date())
     if request.close_session is not None:
         index = max(index, bisect_right(sessions, request.close_session))
+    index += lag
     return sessions[index] if index < len(sessions) else None
 
 
@@ -123,6 +124,7 @@ def backtest(
     processing_sessions: Iterable[date] | None = None,
     unavailable_request_dates: Iterable[date] = (),
     enforce_monthly_limit: bool = True,
+    extra_posting_sessions: int = 0,
 ) -> Backtest:
     """Value old holdings at each posting close, then buy target holdings.
 
@@ -151,6 +153,8 @@ def backtest(
         raise ValueError("Initial C percent must be a whole number from 0 to 100")
     if type(initial_unrestricted_used) is not int or not 0 <= initial_unrestricted_used <= 2:
         raise ValueError("Initial unrestricted transfers used must be 0, 1 or 2")
+    if type(extra_posting_sessions) is not int or extra_posting_sessions < 0:
+        raise ValueError("Extra posting sessions must be a nonnegative whole number")
 
     ordered = sorted(requests, key=lambda request: request.requested_at.astimezone(timezone.utc))
     times = [request.requested_at.astimezone(timezone.utc) for request in ordered]
@@ -163,7 +167,7 @@ def backtest(
         if sessions[0] <= requested_day <= sessions[-1] and requested_day in unavailable:
             postings[index] = Posting(request, None, "blocked_unavailable")
             continue
-        day = _posting_date(request, processing)
+        day = _posting_date(request, processing, extra_posting_sessions)
         if day is None or day == sessions[0] or requested_day < sessions[0]:
             postings[index] = Posting(request, day, "outside_window")
             continue

@@ -122,6 +122,7 @@ def replay_fabian(
     *,
     initial_value: Decimal,
     enforce_monthly_limit: bool,
+    extra_posting_sessions: int = 0,
 ) -> FabianReplay:
     start = market_closes[valuations[0]]
     warmup = [row for row in weeks if row.calculated_at <= start]
@@ -137,6 +138,7 @@ def replay_fabian(
             prices, valuations, requests, initial_value=initial_value,
             initial_c_percent=warmup[-1].target, processing_sessions=processing,
             unavailable_request_dates=unavailable, enforce_monthly_limit=enforce_monthly_limit,
+            extra_posting_sessions=extra_posting_sessions,
         )
         candidates: list[tuple[datetime, FabianTarget, str]] = []
         for posting in result.postings:

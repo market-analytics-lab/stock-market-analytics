@@ -8,7 +8,7 @@ The primary objective is net compounded C/G portfolio value on a common out-of-s
 | TSP-001 | Complete, provisional retrospective | Frozen 39-week Fabian with and without posting-month limits, compared with four static benchmarks. | [Protocol](tsp-001-protocol.md) and [results](tsp-001-results.md). Study period 2008-05-01 through 2026-12-03. |
 | TSP-002 | Complete, rejected retrospectively | Two consecutive below-SMA weekly closes for exit. Original one-close reentry retained. | [Protocol](tsp-002-protocol.md) and [results](tsp-002-results.md). 2027–2029 forward comparison frozen. |
 | TSP-003 | Complete, rejected retrospectively | Fresh daily close crossing above its available 39-week SMA permits early reentry. Weekly exit and fallback rules retained. | [Protocol](tsp-003-protocol.md) and [results](tsp-003-results.md). Separate 2027–2030 forward comparison frozen. |
-| TSP-004 | Proposed | Prespecified graduated targets improve the wealth/drawdown tradeoff compared with binary targets. | Freeze target levels and thresholds in advance. Compare on identical inputs and report exposure, number of G-only moves, and number of blocked orders. |
+| TSP-004 | Complete, inconclusive retrospectively | Original timing with 100% bullish C and 25% defensive C. | [Protocol](tsp-004-protocol.md) and [results](tsp-004-results.md). Separate 2027–2031 forward comparison frozen. |
 | TSP-005 | Deferred | A small frozen indicator family adds information beyond the baseline. | Preregister candidates, success definitions, minimum support, cost of false signals, and multiplicity correction. Reserve a prospective or otherwise untouched test window. |
 
 ## Before running a strategy comparison
@@ -19,4 +19,4 @@ The primary objective is net compounded C/G portfolio value on a common out-of-s
 4. Register exit and reentry definitions separately. For a candidate with observed precision above 80%, report what constituted success, hit count, independent episode count, denominator, uncertainty interval, and the selection universe. Validate attainable portfolio returns, including losses and forgone gains. Treat the 80% preference as a descriptive research threshold whose evidence depends on sample size, independence, and the real execution process.
 5. Record the results with commit SHA, complete parameters, the data and calendar hashes, first/last timestamps, benchmark definition, evaluation windows, retention or rejection reason, and reproduction command.
 
-The next assignment is TSP-004, one prespecified graduated allocation using the original Fabian signals. TSP-004 and TSP-005 remain unrun.
+The next assignment is to prepare timestamped collection and execution-log verification for the frozen prospective comparisons. TSP-005 remains unrun.

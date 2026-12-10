@@ -286,3 +286,5 @@ The Python C/G backtest foundation has an [offline replay and data guide](docs/t
 [TSP-002 results](docs/tsp-002-results.md) compare two-week exit confirmation with the frozen original Fabian rule, including whipsaw costs and starting-date sensitivity.
 
 [TSP-003 results](docs/tsp-003-results.md) examine earlier daily reentry with frozen weekly exits, including false recoveries, TSP slot conflicts, and paired return attribution.
+
+[TSP-004 results](docs/tsp-004-results.md) evaluate 25% defensive C exposure with original Fabian signal dates and a retrospective quarterly exposure control.

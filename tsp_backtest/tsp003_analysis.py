@@ -209,13 +209,23 @@ def reentry_totals(rows):
     }
 
 
-def exposure_attribution(pair, original, experimental, dates):
+def exposure_attribution(pair, original, experimental, dates, *, posted_states=None):
     a = original.balances
     b = experimental.balances
     old = {row.date: row for row in a}
     new = {row.date: row for row in b}
 
+    states = {
+        (True, True): "both_defensive",
+        (False, True): "experimental_only_defensive",
+        (True, False): "original_only_defensive",
+        (False, False): "both_bullish",
+    }
+
     def exposure(i):
+        if posted_states is not None:
+            original_state, experimental_state = posted_states
+            return states[(original_state[i] < 100, experimental_state[i] < 100)]
         if bool(a[i].c_shares) == bool(b[i].c_shares):
             return "same_exposure"
         return "experimental_c_only" if b[i].c_shares else "original_c_only"
@@ -238,9 +248,12 @@ def exposure_attribution(pair, original, experimental, dates):
             "paired_log_difference": log(1 + delta),
         })
     total = log(1 + _relative(dates[0], dates[-1], old, new)[2])
+    labels = states.values() if posted_states is not None else (
+        "experimental_c_only", "original_c_only", "same_exposure"
+    )
     subtotals = {
         label: sum(row["paired_log_difference"] for row in runs if row["exposure"] == label)
-        for label in ("experimental_c_only", "original_c_only", "same_exposure")
+        for label in labels
     }
     if not isclose(sum(subtotals.values()), total, rel_tol=0, abs_tol=1e-12):
         raise ArithmeticError("Exposure attribution does not reconcile to terminal wealth")

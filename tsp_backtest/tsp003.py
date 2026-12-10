@@ -78,13 +78,13 @@ def _decision(strategies, starts, events, uncertainty, attribution):
     }
 
 
-def _charts(path, dates, results):
+def _charts(path, dates, results, *, selected=None, title="TSP-003  |  Earlier Fabian reentry"):
     from matplotlib import use
     use("Agg")
     from matplotlib import dates as mdates, pyplot as plt
     from matplotlib.ticker import FuncFormatter, PercentFormatter
 
-    selected = (
+    selected = selected or (
         ("always_c", "100% C", "#263444", "-"),
         (MATCHED, "Exposure-matched quarterly", "#886817", ":"),
         (CONFIRM2, "Two-week exit, constrained", "#945347", ":"),
@@ -94,7 +94,7 @@ def _charts(path, dates, results):
         (DAILY_UNCAPPED, "Daily reentry, uncapped", "#6d4a9b", "--"),
     )
     figure, axes = plt.subplots(2, 1, sharex=True, figsize=(11.5, 7), layout="constrained")
-    figure.suptitle("TSP-003  |  Earlier Fabian reentry", x=0.07, ha="left",
+    figure.suptitle(title, x=0.07, ha="left",
                     fontsize=16, fontweight="bold")
     for key, label, color, line in selected:
         marks = results[key].balances
@@ -152,7 +152,7 @@ def _verify_and_summarize(results, trades, prices, targets, observed):
     return performance, trips
 
 
-def _write_bundle(output, manifest, dated, results, rows):
+def _write_bundle(output, manifest, dated, results, rows, *, chart=_charts):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".tsp003-") as scratch:
         bundle = Path(scratch) / "benchmark"
@@ -170,7 +170,7 @@ def _write_bundle(output, manifest, dated, results, rows):
             with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as compressed:
                 with io.TextIOWrapper(compressed, encoding="utf-8", newline="") as stream:
                     _csv(stream, equity)
-        _charts(bundle / "equity_and_drawdown.png", dated, results)
+        chart(bundle / "equity_and_drawdown.png", dated, results)
         (bundle / "performance.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8",
         )
