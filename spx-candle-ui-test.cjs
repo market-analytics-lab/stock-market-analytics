@@ -66,6 +66,7 @@ const local=new Map([["spx-additional-turns-v1",JSON.stringify(initialLocal)]]);
 let currentMarkers=[],chartClick=null;
 const scale={
   setVisibleLogicalRange(){},fitContent(){},applyOptions(){},
+  subscribeVisibleLogicalRangeChange(){},logicalToCoordinate(){return null;},
   options(){return{barSpacing:7}}
 };
 const chartLibrary={
@@ -91,6 +92,7 @@ const ctx=vm.createContext({
   document:{
     getElementById(id){return elements.get(id)||null;},
     createElement(type){return element(type+"-"+(++autoId));},
+    createDocumentFragment(){return element("fragment-"+(++autoId));},
     documentElement:{dataset:{theme:"dark"}}
   },
   localStorage:{

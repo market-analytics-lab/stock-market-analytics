@@ -276,3 +276,7 @@ GitHub Pages serves the site at https://market-analytics-lab.github.io/stock-mar
 ## License
 
 MIT — see [LICENSE](LICENSE). The TradingView Lightweight Charts library is separately licensed under Apache 2.0 and subject to its attribution requirements.
+
+## TSP portfolio timing research
+
+The Python C/G backtest foundation has an [offline replay and data guide](docs/tsp-backtest.md), a [repository audit](docs/tsp-audit.md), and a [research roadmap and experiment registry](docs/tsp-experiments.md). Run `python3 -m unittest discover -s tests -v` to verify the foundation.

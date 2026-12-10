@@ -156,7 +156,6 @@
     "This is a diagnostic, not a discovery that all cycles work. Adding numerous patterns can overfit; the held-out test decides whether features add value.",
     "The long history uses monthly S&P Composite averages, not genuine closing-price highs and lows. Daily OHLC data starts in November 2024. VIX and true market breadth are not included in the historical probabilities unless a verified independent historical dataset is added.",
     "The validation sample spans 1990–Aug 2025; parameters and label definitions are not optimized against your 13 dates. Results do not establish statistical significance or investment profitability."
-  ];
-  notes.forEach(line=>notes.appendChild(prose(line)));
+  ].forEach(line=>notes.appendChild(prose(line)));
   slot.appendChild(notes);
 })();
