@@ -282,3 +282,5 @@ MIT — see [LICENSE](LICENSE). The TradingView Lightweight Charts library is se
 The Python C/G backtest foundation has an [offline replay and data guide](docs/tsp-backtest.md), a [repository audit](docs/tsp-audit.md), and a [research roadmap and experiment registry](docs/tsp-experiments.md). Run `python3 -m unittest discover -s tests -v` to verify the foundation.
 
 [TSP-001 results](docs/tsp-001-results.md) report the preregistered 39-week Fabian portfolio benchmark, with reproducible data, transaction ledgers, and charts.
+
+[TSP-002 results](docs/tsp-002-results.md) compare two-week exit confirmation with the frozen original Fabian rule, including whipsaw costs and starting-date sensitivity.

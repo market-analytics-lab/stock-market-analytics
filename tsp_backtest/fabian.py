@@ -25,6 +25,7 @@ class FabianWeek:
     sma: Decimal
     target: int
     changed: bool
+    below_streak: int = 0
 
     def request(self, when: datetime) -> Reallocation:
         return Reallocation(
@@ -36,14 +37,19 @@ def weekly_targets(
     sessions: Mapping[date, datetime],
     closes: Mapping[date, Decimal],
     as_of: datetime,
+    *,
+    exit_confirmations: int = 1,
 ) -> tuple[FabianWeek, ...]:
     """Use expected sessions through the entire final week, including future scheduled days."""
     if as_of.utcoffset() is None:
         raise ValueError("The Fabian as-of timestamp must include a time zone")
+    if type(exit_confirmations) is not int or exit_confirmations < 1:
+        raise ValueError("Exit confirmations must be a positive whole number")
     history: deque[Decimal] = deque(maxlen=WEEKS)
     result: list[FabianWeek] = []
     target = 100
     last_side = 0
+    below_streak = 0
     with localcontext(ARITHMETIC):
         for _, group in groupby(sorted(sessions), key=lambda day: day - timedelta(days=day.weekday())):
             week = tuple(group)
@@ -62,12 +68,15 @@ def weekly_targets(
                 continue
             average = sum(history) / WEEKS
             side = (close > average) - (close < average)
-            changed = bool(result and side and side != last_side)
-            if side:
-                last_side = side
-                target = 100 if side > 0 else 0
+            below_streak = below_streak + 1 if side < 0 else 0
+            confirmed = side if side >= 0 or below_streak >= exit_confirmations else 0
+            changed = bool(result and confirmed and confirmed != last_side)
+            if confirmed:
+                last_side = confirmed
+                target = 100 if confirmed > 0 else 0
             result.append(FabianWeek(
                 close_session, close_at, observed, calculated, close, average, target, changed,
+                below_streak,
             ))
     return tuple(result)
 
