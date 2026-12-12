@@ -1,0 +1,394 @@
+{
+  "absent_cells": 35690,
+  "approved_for_trading": false,
+  "checks": [
+    {
+      "compatible": true,
+      "derived_pct": "0.36444",
+      "fund": "G Fund",
+      "period": "2024-12",
+      "published": "0.36"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "0.35351",
+      "fund": "G Fund",
+      "period": "2025-12",
+      "published": "0.35"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "4.40461",
+      "fund": "G Fund",
+      "period": "2024",
+      "published": "4.40"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "4.44434",
+      "fund": "G Fund",
+      "period": "2025",
+      "published": "4.44"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-1.70766",
+      "fund": "F Fund",
+      "period": "2024-12",
+      "published": "-1.71"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-0.26031",
+      "fund": "F Fund",
+      "period": "2025-12",
+      "published": "-0.26"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "1.32968",
+      "fund": "F Fund",
+      "period": "2024",
+      "published": "1.33"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "7.20600",
+      "fund": "F Fund",
+      "period": "2025",
+      "published": "7.21"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-2.39126",
+      "fund": "C Fund",
+      "period": "2024-12",
+      "published": "-2.39"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "0.05811",
+      "fund": "C Fund",
+      "period": "2025-12",
+      "published": "0.06"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "24.96356",
+      "fund": "C Fund",
+      "period": "2024",
+      "published": "24.96"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "17.84621",
+      "fund": "C Fund",
+      "period": "2025",
+      "published": "17.85"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-7.04594",
+      "fund": "S Fund",
+      "period": "2024-12",
+      "published": "-7.05"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-0.52941",
+      "fund": "S Fund",
+      "period": "2025-12",
+      "published": "-0.53"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "16.93471",
+      "fund": "S Fund",
+      "period": "2024",
+      "published": "16.93"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "11.37675",
+      "fund": "S Fund",
+      "period": "2025",
+      "published": "11.38"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-2.82573",
+      "fund": "I Fund",
+      "period": "2024-12",
+      "published": "-2.83"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "3.04308",
+      "fund": "I Fund",
+      "period": "2025-12",
+      "published": "3.04"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "4.26713",
+      "fund": "I Fund",
+      "period": "2024",
+      "published": "4.27"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "32.45163",
+      "fund": "I Fund",
+      "period": "2025",
+      "published": "32.45"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-2.29966",
+      "fund": "L 2040",
+      "period": "2024-12",
+      "published": "-2.30"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "0.79853",
+      "fund": "L 2040",
+      "period": "2025-12",
+      "published": "0.80"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "12.85487",
+      "fund": "L 2040",
+      "period": "2024",
+      "published": "12.85"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "17.31013",
+      "fund": "L 2040",
+      "period": "2025",
+      "published": "17.31"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "-3.14186",
+      "fund": "L 2065",
+      "period": "2024-12",
+      "published": "-3.14"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "1.01180",
+      "fund": "L 2065",
+      "period": "2025-12",
+      "published": "1.01"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "16.27629",
+      "fund": "L 2065",
+      "period": "2024",
+      "published": "16.28"
+    },
+    {
+      "compatible": true,
+      "derived_pct": "21.87925",
+      "fund": "L 2065",
+      "period": "2025",
+      "published": "21.88"
+    }
+  ],
+  "classification": {
+    "November holiday candidate": 21,
+    "October holiday candidate": 24,
+    "transition": 2
+  },
+  "funds": {
+    "C Fund": {
+      "eligible_rows": 5875,
+      "first": "2003-06-02",
+      "last": "2026-12-11",
+      "months": 281,
+      "observed": 5876,
+      "years": 22
+    },
+    "F Fund": {
+      "eligible_rows": 5875,
+      "first": "2003-06-02",
+      "last": "2026-12-11",
+      "months": 281,
+      "observed": 5876,
+      "years": 22
+    },
+    "G Fund": {
+      "eligible_rows": 5875,
+      "first": "2003-06-02",
+      "last": "2026-12-11",
+      "months": 281,
+      "observed": 5876,
+      "years": 22
+    },
+    "I Fund": {
+      "eligible_rows": 5875,
+      "first": "2003-06-02",
+      "last": "2026-12-11",
+      "months": 281,
+      "observed": 5876,
+      "years": 22
+    },
+    "L 2030": {
+      "eligible_rows": 5333,
+      "first": "2005-08-01",
+      "last": "2026-12-11",
+      "months": 255,
+      "observed": 5334,
+      "years": 20
+    },
+    "L 2035": {
+      "eligible_rows": 1606,
+      "first": "2020-07-01",
+      "last": "2026-12-11",
+      "months": 76,
+      "observed": 1606,
+      "years": 5
+    },
+    "L 2040": {
+      "eligible_rows": 5333,
+      "first": "2005-08-01",
+      "last": "2026-12-11",
+      "months": 255,
+      "observed": 5334,
+      "years": 20
+    },
+    "L 2045": {
+      "eligible_rows": 1606,
+      "first": "2020-07-01",
+      "last": "2026-12-11",
+      "months": 76,
+      "observed": 1606,
+      "years": 5
+    },
+    "L 2050": {
+      "eligible_rows": 3959,
+      "first": "2011-01-31",
+      "last": "2026-12-11",
+      "months": 190,
+      "observed": 3959,
+      "years": 14
+    },
+    "L 2055": {
+      "eligible_rows": 1606,
+      "first": "2020-07-01",
+      "last": "2026-12-11",
+      "months": 76,
+      "observed": 1606,
+      "years": 5
+    },
+    "L 2060": {
+      "eligible_rows": 1606,
+      "first": "2020-07-01",
+      "last": "2026-12-11",
+      "months": 76,
+      "observed": 1606,
+      "years": 5
+    },
+    "L 2065": {
+      "eligible_rows": 1606,
+      "first": "2020-07-01",
+      "last": "2026-12-11",
+      "months": 76,
+      "observed": 1606,
+      "years": 5
+    },
+    "L 2070": {
+      "eligible_rows": 592,
+      "first": "2024-07-26",
+      "last": "2026-12-11",
+      "months": 28,
+      "observed": 592,
+      "years": 1
+    },
+    "L 2075": {
+      "eligible_rows": 363,
+      "first": "2025-06-30",
+      "last": "2026-12-11",
+      "months": 17,
+      "observed": 363,
+      "years": 0
+    },
+    "L Income": {
+      "eligible_rows": 5333,
+      "first": "2005-08-01",
+      "last": "2026-12-11",
+      "months": 255,
+      "observed": 5334,
+      "years": 20
+    },
+    "S Fund": {
+      "eligible_rows": 5875,
+      "first": "2003-06-02",
+      "last": "2026-12-11",
+      "months": 281,
+      "observed": 5876,
+      "years": 22
+    }
+  },
+  "manifest": "aa900c080770517752b436134278b89b91ba4f204467c2a586a740fa156d2d3a",
+  "matches_reviewed_source": true,
+  "normalized": "1a356edd69e6f65cc9913d0251dbb09dac3fa77e2ba92b2d74bcedc81f385cfe",
+  "rows": 5876,
+  "session_difference": {
+    "2003-10-13": "October holiday candidate",
+    "2003-11-11": "November holiday candidate",
+    "2004-10-11": "October holiday candidate",
+    "2004-11-11": "November holiday candidate",
+    "2005-10-10": "October holiday candidate",
+    "2005-11-11": "November holiday candidate",
+    "2006-10-09": "October holiday candidate",
+    "2007-10-08": "October holiday candidate",
+    "2007-11-12": "November holiday candidate",
+    "2008-10-13": "October holiday candidate",
+    "2008-11-11": "November holiday candidate",
+    "2009-10-12": "October holiday candidate",
+    "2009-11-11": "November holiday candidate",
+    "2010-10-11": "October holiday candidate",
+    "2010-11-11": "November holiday candidate",
+    "2011-10-10": "October holiday candidate",
+    "2011-11-11": "November holiday candidate",
+    "2012-10-08": "October holiday candidate",
+    "2012-11-12": "November holiday candidate",
+    "2013-10-14": "October holiday candidate",
+    "2013-11-11": "November holiday candidate",
+    "2014-10-13": "October holiday candidate",
+    "2014-11-11": "November holiday candidate",
+    "2015-10-12": "October holiday candidate",
+    "2015-11-11": "November holiday candidate",
+    "2016-10-10": "October holiday candidate",
+    "2016-11-11": "November holiday candidate",
+    "2017-10-09": "October holiday candidate",
+    "2018-10-08": "October holiday candidate",
+    "2018-11-12": "November holiday candidate",
+    "2019-10-14": "October holiday candidate",
+    "2019-11-11": "November holiday candidate",
+    "2020-10-12": "October holiday candidate",
+    "2020-11-11": "November holiday candidate",
+    "2021-10-11": "October holiday candidate",
+    "2021-11-11": "November holiday candidate",
+    "2022-05-27": "transition",
+    "2022-05-31": "transition",
+    "2022-10-10": "October holiday candidate",
+    "2022-11-11": "November holiday candidate",
+    "2023-10-09": "October holiday candidate",
+    "2024-10-14": "October holiday candidate",
+    "2024-11-11": "November holiday candidate",
+    "2025-10-13": "October holiday candidate",
+    "2025-11-11": "November holiday candidate",
+    "2026-10-12": "October holiday candidate",
+    "2026-11-11": "November holiday candidate"
+  },
+  "sha256": "140caecc508e7807722584313615f5f907f1a59e3853e26f9d6809874abdfd23",
+  "trailer": true,
+  "unexpected": [],
+  "values": 58326
+}

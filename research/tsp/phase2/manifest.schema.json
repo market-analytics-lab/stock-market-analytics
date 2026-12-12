@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter": {
+      "const": "tsp-wide-v1"
+    },
+    "approved": {
+      "const": false
+    },
+    "available_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "frequency": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "const": "supplied_tsp_nav"
+    },
+    "last": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "parser_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "precision": {
+      "const": 4
+    },
+    "prior": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieval_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "rights": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "rules": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "terms_url": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "timezone": {
+      "const": "America/New_York"
+    },
+    "unit": {
+      "const": "USD/share"
+    },
+    "url": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "vintage": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "adapter",
+    "approved",
+    "available_utc",
+    "first",
+    "frequency",
+    "kind",
+    "last",
+    "owner",
+    "parser_sha256",
+    "precision",
+    "prior",
+    "retrieval_utc",
+    "reviewed",
+    "rights",
+    "rules",
+    "sha256",
+    "terms_url",
+    "timezone",
+    "unit",
+    "url",
+    "vintage"
+  ],
+  "type": "object"
+}

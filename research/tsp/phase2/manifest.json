@@ -1,0 +1,23 @@
+{
+  "adapter": "tsp-wide-v1",
+  "approved": false,
+  "available_utc": null,
+  "first": "2003-05-31",
+  "frequency": "pricing day",
+  "kind": "supplied_tsp_nav",
+  "last": "2026-12-11",
+  "owner": "FRTIB (attributed)",
+  "parser_sha256": "a7b356242055447db99f9f8e80de62cd8b3ed4a9c62a3a52a93710d7c4590517",
+  "precision": 4,
+  "prior": null,
+  "retrieval_utc": null,
+  "reviewed": "2026-12-12",
+  "rights": "private review only",
+  "rules": "bcc93e2d2188782ca767242ac829de00aa5099b03ee0a7ec09b11de19aa41c6f",
+  "sha256": "140caecc508e7807722584313615f5f907f1a59e3853e26f9d6809874abdfd23",
+  "terms_url": "https://catalog.data.gov/dataset/share-price-data",
+  "timezone": "America/New_York",
+  "unit": "USD/share",
+  "url": "https://www.tsp.gov/data/fund-price-history.csv",
+  "vintage": "2026-12-12 receipt"
+}

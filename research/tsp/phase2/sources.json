@@ -1,0 +1,17 @@
+{
+ "version":1,
+ "common_fields":["instrument","observed","available","retrieved","revision","value","unit","vintage","source_hash","rights","classification"],
+ "default":"quarantine unknown availability, rights or provenance",
+ "series":{
+ "tsp_daily":["supplied_nav","tsp-wide-v1","pricing date only"],
+ "spx_close":["price","pinned-js-json-v1","calendar cross-check only"],
+ "spx_monthly":["reconstructed_average","planned","complete months only"],
+ "sptr":["total_return","planned","licensing and backfill flag"],
+ "VIX":["implied_volatility","planned","month-end release and live-method era"],
+ "Treasury":["yield","planned","quote and release times distinct"],
+ "CPI":["inflation","planned","separate vintage from ex post deflator"],
+ "ALFRED":["macro","planned","release and revision timestamps"],
+ "credit":["spread","planned","vendor rights and publication lag"],
+ "breadth":["cross_section","blocked","effective membership, delistings and corporate actions"],
+ "turns":["subjective_annotation","frozen","never a contemporaneous feature"]
+ }}

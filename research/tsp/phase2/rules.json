@@ -1,0 +1,9 @@
+{
+ "version":"2026-12-12.v1",
+ "launch":{"G Fund":"1987-04-01","F Fund":"1988-01-29","C Fund":"1988-01-29","S Fund":"2001-05-01","I Fund":"2001-05-01","L Income":"2005-08-01","L 2030":"2005-08-01","L 2040":"2005-08-01","L 2050":"2011-01-31","L 2035":"2020-07-01","L 2045":"2020-07-01","L 2055":"2020-07-01","L 2060":"2020-07-01","L 2065":"2020-07-01","L 2070":"2024-07-26","L 2075":"2025-06-30"},
+ "valuation_only":{"2003-05-31":["G Fund","F Fund","C Fund","S Fund","I Fund"],"2005-07-29":["L Income","L 2030","L 2040"]},
+ "retired_month":{"L 2025":"2025-06"},
+ "exceptions":{"2022-05-27":"transition","2022-05-31":"transition"},
+ "review_intervals":[["2008-01-07","2008-05-01","individual interim restrictions"],["2008-05-01","2022-06-01","two unrestricted IFT postings then G only, verify historic cutoff"],["2022-05-26","2022-06-06","conservative transition review window, overrides ordinary processing"],["2022-06-01",null,"combined posting count, strict pre-noon ET, elections separately effective"]],
+ "settlement_certified":false
+}
