@@ -1,0 +1,123 @@
+spx-long-ohlc.js 6fc6025547d21454d3c675dd0a693300f755ca462785cd9f4c08b354c20f021e
+spx-ohlc-data.js 9d932745f14fa7e1a8b5b5a760b3e31101a13c0c07a9d6e1c7a6fec8de40586c
+spx-history-data.js d1b6bc51b7cdf36b2ecf7bc897f4bd7b726bd9b903fa587e2750f8a5c97aea6f
+spx-vix-data.js c56821911721dab68c7bb4a3128732a1b5da08d5ffd40d554ffc6cc60f22d90a
+spx-breadth-data.js 9043a91bc2e032a98cbbea3f4750ff504f67598585f8d8936b8dfcb9a338cc44
+spx-turning-points.js b3b2b71cfbcd08759b8a0780666e75e1536b52199f045db0dc0b2961f78a54ba
+spx-candle-report.js 4c25c647bfc90e8ba6e5f783f85a07fc7e98f82809bf93452d6540c35b85f3b0
+spx-candle-advanced-data.js 5c9bb52b615ba184926a52ef465fbd81cc0a24eb7f0c3b22ba44e8dd4e36121f
+spx-pattern-engine.js 170e507e5ad70dfd47ecc7da2363085984df6348ff2a79f7870bae73041fffc1
+spx-pattern-context.js 362da8a0a26c3b271f1607a15f09e1ff7907bdb0066529400d9bb023129a6ea9
+spx-timing-indicators.js 81168664b920a660c1bcad0b352250dfacc4ca485b256daaf5c913d9bb4fa2f5
+long 17563 1957-03-04 2026-12-11 non-increasing dates 0
+recent 523 2024-11-11 2026-12-11 non-increasing dates 0
+monthly 1872 1871-01-01 2026-12-01 non-increasing dates 0
+vix 443 1990-01-01 2026-11-01 non-increasing dates 0
+breadth 501 2024-12-12 2026-12-11 non-increasing dates 0
+recent mismatches 0
+OHLC violations 0
+near-flat 1255 since 1962 38
+open equals preceding close by decade
+1960 1920 1986
+1970 2334 2525
+1980 1654 2527
+1990 1937 2527
+2000 1603 2514
+2010 157 2515
+2020 1 1745
+labels 175 { dH: 63, dL: 63, JH: 22, JL: 21, RH: 3, RL: 3 } { date: '2026-10-06', code: 'JH' } breadth universe 503
+candidates 43266 1020 205892 { train: 4527, validation: 1003, holdout: 1995 }
+dH A97+A228 {
+  fired: 138,
+  hits: 15,
+  precision: 0.10869565217391304,
+  eventsCovered: 13
+} { fired: 7, hits: 0, precision: 0, eventsCovered: 0 } F200+F405 { fired: 17, hits: 0, rate: 0, distinctTurns: 0 }
+dL A68+A317 {
+  fired: 685,
+  hits: 54,
+  precision: 0.07883211678832117,
+  eventsCovered: 27
+} {
+  fired: 195,
+  hits: 20,
+  precision: 0.10256410256410256,
+  eventsCovered: 11
+} F618+F977 { fired: 129, hits: 11, rate: 0.08527131782945736, distinctTurns: 7 }
+JH A247+A250 {
+  fired: 24,
+  hits: 4,
+  precision: 0.16666666666666666,
+  eventsCovered: 4
+} { fired: 41, hits: 0, precision: 0, eventsCovered: 0 } F759+F994 { fired: 25, hits: 0, rate: 0, distinctTurns: 0 }
+JL A66+A246 { fired: 53, hits: 7, precision: 0.1320754716981132, eventsCovered: 7 } { fired: 11, hits: 0, precision: 0, eventsCovered: 0 } F235+F840 { fired: 8, hits: 0, rate: 0, distinctTurns: 0 }
+fabian 232 { highs: 88, lows: 87, matchedHighs: 13, matchedLows: 23 }
+coppock 79 { highs: 88, lows: 87, matchedHighs: 11, matchedLows: 2 }
+model 2025-09-01 2025-09-01 2026-11-01 [
+  0.13148799949856402,
+  0.16322883746411287,
+  0.03778056345834728,
+  0.1075315127618646
+]
+dH 429 45 8 43 0.016985473956262154
+dL 429 64 5 43 -0.0003560190420472953
+JH 429 15 0 43 -0.011466034251223611
+JL 429 33 9 43 0.03175723872815517
+VIX eligible 369 [
+  {
+    regime: 'elevated',
+    count: 126,
+    events: 18,
+    rate: 0.14285714285714285
+  },
+  {
+    regime: 'ordinary',
+    count: 123,
+    events: 11,
+    rate: 0.08943089430894309
+  },
+  {
+    regime: 'subdued',
+    count: 120,
+    events: 1,
+    rate: 0.008333333333333333
+  }
+]
+spx-pattern-engine.js 170e507e5ad70dfd47ecc7da2363085984df6348ff2a79f7870bae73041fffc1
+spx-pattern-context.js 362da8a0a26c3b271f1607a15f09e1ff7907bdb0066529400d9bb023129a6ea9
+model 2025-08-01 2025-08-01 2026-11-01 [
+  0.13154662069176648,
+  0.16328298439632052,
+  0.03780949687402208,
+  0.1075667753957769
+]
+dH 428 45 8 43 0.01694202419103097
+dL 428 64 5 43 -0.0004973839767250521
+JH 428 15 0 43 -0.011298385703149894
+JL 428 33 9 43 0.0315977139537551
+VIX eligible 368 [
+  {
+    regime: 'elevated',
+    count: 126,
+    events: 18,
+    rate: 0.14285714285714285
+  },
+  {
+    regime: 'ordinary',
+    count: 122,
+    events: 11,
+    rate: 0.09016393442622951
+  },
+  {
+    regime: 'subdued',
+    count: 120,
+    events: 1,
+    rate: 0.008333333333333333
+  }
+]
+spx-era-report.js cb4b92080f51a821a117fafd296e7c0f9a72edd0f6460f77558a0ee85f47499a
+reconstructed era 1930-01-01 1989-12-01
+dH 720 86 13 -0.026983306882182534 matches true
+dL 720 92 11 -0.013147296829304045 matches true
+JH 720 45 4 -0.008126368942393603 matches true
+JL 720 72 16 -0.00026341675102004025 matches true
