@@ -1,0 +1,125 @@
+{
+  "hashes": [
+    "0995ac90c2ae55a47d7352ef141c6b7be0fc27b3c92696fcce898b58f6f6f6e0",
+    "c48f51713aba7201def15fd64eab90fcd6af8cdd6634dc09b49c09a5d1eeedc0",
+    "72d9806bbc39ec005296189799f6a710b1be660159b19c364f3cac88f0ad0da8"
+  ],
+  "interval95": {
+    "10": [
+      0.49016,
+      0.94332
+    ],
+    "100": [
+      0.71117,
+      0.86663
+    ],
+    "25": [
+      0.60869,
+      0.91139
+    ],
+    "500": [
+      0.76271,
+      0.83271
+    ]
+  },
+  "journal": [
+    {
+      "at": "2009-01-05T18:00:00-05:00",
+      "id": "v1",
+      "value": "90.01"
+    },
+    {
+      "at": "2009-01-05T20:00:00-05:00",
+      "call": false,
+      "id": "decision",
+      "parents": [
+        "v1"
+      ]
+    },
+    {
+      "at": "2009-01-06T09:00:00-05:00",
+      "id": "v2",
+      "parents": [
+        "v1"
+      ],
+      "value": "89.99"
+    }
+  ],
+  "lag_days": [
+    "2024-06-11",
+    "2024-06-12",
+    "2024-06-13",
+    "2024-06-14"
+  ],
+  "pay": {
+    "front_loaded": {
+      "employee": 600,
+      "lost": 240,
+      "match": 80
+    },
+    "reserved": {
+      "employee": 600,
+      "lost": 0,
+      "match": 320
+    },
+    "spread": {
+      "employee": 600,
+      "lost": 0,
+      "match": 320
+    }
+  },
+  "scope": "synthetic, no historical or live signals",
+  "threshold_calls": [
+    false,
+    true
+  ],
+  "transfer": {
+    "BR1": {
+      "moved": 100.0,
+      "post": "2024-06-11",
+      "weight": 0.9705882352941176
+    },
+    "BR2": {
+      "moved": 100.0,
+      "post": "2024-06-11",
+      "weight": 0.9705882352941176
+    },
+    "BR3": {
+      "moved": -140.0,
+      "post": "2024-06-11",
+      "weight": 0.9
+    }
+  },
+  "window_by_known_day": {
+    "150": {
+      "first": null,
+      "sessions": 0,
+      "status": "expired",
+      "target": "JL"
+    },
+    "40": {
+      "first": "2009-02-23",
+      "sessions": 10,
+      "status": "eligible",
+      "target": "JL"
+    },
+    "55": {
+      "first": "2009-03-02",
+      "sessions": 5,
+      "status": "eligible",
+      "target": "JL"
+    },
+    "62": {
+      "first": null,
+      "sessions": 0,
+      "status": "expired",
+      "target": "JL"
+    },
+    "unknown": {
+      "first": null,
+      "sessions": 0,
+      "status": "unknown",
+      "target": "JL"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version":"5R.1",
+  "frozen_parent":"b1c45d1f89d0a4b1f89458047a983218d01fd302",
+  "strict":{"status":"hold","decision":"../phase5/decision.json","amendments":[]},
+  "sealed":{"start":"2011-01-01","end":"2026-11-30","access_authorized":false,"tactical_paths":0},
+  "B":{"status":"design","development_end":"2010-12-31","additional_posting_days":[0,1,2,3],
+       "revision_bps":[-5,-1,1,5],"near_boundary_bps":5,
+       "monthly_horizons":[12,36,60],"family":["P1-E","P3-E","BR1","BR2","BR3"],
+       "modern_source_only":["BR1","BR2"],"benchmark":"B10-E","separate_pacing":"BP1"},
+  "C":{"status":"design","ordered_questions":["C01","C02","C03","C04","C05","C06","C07"],
+       "next_scope":"C01 feasibility only","manual_knowledge_default":"unknown","discovery_runs":0},
+  "journal":"proposed inactive",
+  "reproduced":{"original_tests":105,"new_tests":10,"failures":0,"development_match":true,"synthetic_match":true},
+  "demonstration":"synthetic.json"
+}
