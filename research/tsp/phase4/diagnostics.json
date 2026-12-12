@@ -1,0 +1,373 @@
+{
+  "cases": {
+    "base": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "monthly": 14,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "C-flow": {
+        "actions": {},
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 27,
+          "submitted": 27,
+          "weekly": 27
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1-35": {
+        "actions": {
+          "posted": 27,
+          "restricted": 1,
+          "submitted": 28,
+          "weekly": 28
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1-43": {
+        "actions": {
+          "posted": 29,
+          "submitted": 29,
+          "weekly": 29
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2-12": {
+        "actions": {
+          "deploy": 3,
+          "posted": 5,
+          "reset": 2,
+          "submitted": 5
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2-8": {
+        "actions": {
+          "deploy": 5,
+          "expired": 1,
+          "posted": 7,
+          "reset": 3,
+          "submitted": 7
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3-12": {
+        "actions": {
+          "effective": 5,
+          "route": 5,
+          "submitted": 5
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3-8": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "calendar": {
+        "actions": {
+          "calendar": 15,
+          "posted": 14,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 1
+      }
+    },
+    "lag1": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "monthly": 14,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 27,
+          "submitted": 27,
+          "weekly": 27
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "coalesced": 2,
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      }
+    },
+    "lag3": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "monthly": 14,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 27,
+          "submitted": 27,
+          "weekly": 27
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "coalesced": 8,
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      }
+    },
+    "miss": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "missed": 2,
+          "monthly": 16,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 27,
+          "submitted": 27,
+          "weekly": 27
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "missed": 1,
+          "route": 4,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      }
+    },
+    "noflow": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "monthly": 14,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 25,
+          "submitted": 25,
+          "weekly": 25
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      }
+    },
+    "reverse": {
+      "B10": {
+        "actions": {
+          "effective": 7,
+          "monthly": 14,
+          "posted": 7,
+          "submitted": 14
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P1": {
+        "actions": {
+          "posted": 27,
+          "submitted": 27,
+          "weekly": 27
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P2": {
+        "actions": {
+          "deploy": 3,
+          "posted": 4,
+          "reset": 1,
+          "submitted": 4
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      },
+      "P3": {
+        "actions": {
+          "effective": 3,
+          "route": 3,
+          "submitted": 3
+        },
+        "issues": [],
+        "matched": true,
+        "open_intents": 0
+      }
+    }
+  },
+  "checks": 130,
+  "end": "2010-12-31",
+  "months": 60,
+  "navs": 1251,
+  "parity": {
+    "35": {
+      "max_error": 1.8189894035458565e-12,
+      "weeks": 261
+    },
+    "39": {
+      "max_error": 6.821210263296962e-13,
+      "weeks": 261
+    },
+    "43": {
+      "max_error": 1.3642420526593924e-12,
+      "weeks": 261
+    }
+  },
+  "scope": "conditional operational tests only",
+  "short_weeks": 10,
+  "spx": 1259
+}

@@ -107,7 +107,7 @@ def _run(arm, signals, nav, sessions, initial, pays=(), *, lag=0, deposits_first
                         account[k][1]-=v
                     counts[bucket]+=1
                 outcome(state,reason,p,status!='restricted',ep)
-                if reason=='weekly' and state.regime!=p:
+                if reason in ('weekly','monthly') and state.regime!=p:
                     state.retry=state.regime
                 actions.append((status,'allocate',p))
             if not deposits_first:
@@ -141,8 +141,8 @@ def _run(arm, signals, nav, sessions, initial, pays=(), *, lag=0, deposits_first
                 if p is None:
                     continue
                 if kind in pending:
-                    actions.append(('pending-conflict',kind,p))
                     old=pending[kind][1]
+                    actions.append(('coalesced' if old==p else 'pending-conflict',kind,p))
                     if old!=p and kind=='allocate':
                         outcome(state,why,p,False,state.episode)
                     continue

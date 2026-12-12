@@ -81,7 +81,7 @@ def frames(calendar, releases, end):
 
 @dataclass
 class State:
-    regime: int = 0
+    regime: int = -1
     reset_year: str = ''
     retry: int = -1
     episode: str = ''
@@ -160,9 +160,12 @@ def decide(arm, s, f, weight, route):
         if diff is None:
             return gap
         p=100 if diff>0 else 0
-        # Both sleeves are all-in after a change. Correct residual drift
-        # if the two effective dates differed.
-        return action(p,p,'monthly')
+        # Only transitions or live retries may move the old book. The election
+        # may need a separate retry if its processing date was different.
+        move=p!=s.regime or p==s.retry
+        s.regime=p
+        s.retry=-1
+        return action(p if move else None,p,'monthly')
     if f.close is None or f.high is None:
         return gap
     return action(q=100 if (f.high-f.close)*100>=ROUTING[arm]*f.high else 80,
@@ -176,5 +179,5 @@ def outcome(s,reason,p,success,episode):
     elif reason=='reset':
         if success and not s.episode:
             s.reset_due=False
-    elif reason in ('weekly','calendar'):
+    elif reason in ('weekly','calendar','monthly'):
         s.retry=-1 if success else p

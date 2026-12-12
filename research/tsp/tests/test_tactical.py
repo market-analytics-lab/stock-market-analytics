@@ -220,3 +220,20 @@ class Events(unittest.TestCase):
         r=path(days,[replace(f(days[1]),high=None)])
         self.assertFalse(r['orders'])
         self.assertEqual(r['trace'][1]['actions'][0][0],'abstain')
+
+    def test_b10_drift_and_retry(self):
+        s=State()
+        self.assertEqual(decide('B10',s,f(),80,80)[:2],(0,0))
+        self.assertEqual(decide('B10',s,f(),1,0)[:2],(None,None))
+        outcome(s,'monthly',0,False,'')
+        self.assertEqual(decide('B10',s,f(),1,0)[:2],(0,None))
+
+    def test_prelimit(self):
+        ds=['2008-04-01','2008-04-02','2008-04-03']
+        self.assertEqual(path(ds,[f(ds[1])],opening_count=2)['events'][0]['status'],'posted')
+        self.assertEqual(path(ds,[f(ds[1])],restricted=True)['events'],[])
+
+    def test_calendar_supersession(self):
+        ds=['2008-06-27','2008-06-30','2008-07-01','2008-09-30','2008-10-01']
+        r=path(ds,[f(ds[1]),f(ds[3])],'calendar',miss=ds[2])
+        self.assertEqual([o.weights for o in r['orders']],[{C:100}])

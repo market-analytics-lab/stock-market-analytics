@@ -3,6 +3,7 @@ from datetime import date, datetime, timedelta
 from collections import Counter
 from decimal import Decimal as D
 import json, subprocess, sys
+from .crosscheck import oracle, validate
 from .catalog import REPO, ROOT, digest
 from .policy import frames, ARMS, ET
 from .tactical import replay
@@ -60,11 +61,11 @@ def load():
         if max(errors)>1e-8 or any((f.trend(n,True)<0)!=js[s]['below'] for s,f in eligible.items()):
             raise ValueError('Fabian mismatch')
         parity[n]=dict(weeks=len(js),max_error=max(errors))
-    return {s:f for s,f in tape.items() if s>START},parity
+    return {s:f for s,f in tape.items() if s>START},parity,oracle(prices,START)
 
 
 def run(path,config):
-    signals,parity=load()
+    signals,parity,reference=load()
     nav={s:v for s,v in history(path).items() if START<=s<=STOP}
     days=list(nav)
     expected=[s for s in signals if s=='2006-11-10' or date.fromisoformat(s) not in holidays(int(s[:4]))]
@@ -97,6 +98,8 @@ def run(path,config):
             if flows(r)!=expected_hash or (case=='noflow' and arm=='P3' and
                    r['balance']!=refs['B80-flow']['balance']):
                 raise ArithmeticError('Unmatched')
+            if case=='base':
+                validate(arm,r,signals,reference,days,nav,refs)
             actions=Counter(a for x in r['trace'] for a,_,_ in x['actions'])
             report['cases'][case][arm]=dict(actions=dict(actions),issues=r['issues'],
                 open_intents=len(r['trace'][-1]['queue']),matched=True)

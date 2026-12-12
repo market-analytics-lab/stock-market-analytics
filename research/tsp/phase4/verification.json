@@ -1,0 +1,17 @@
+{
+ "date":"2026-12-12",
+ "boundary":"2010-12-31",
+ "disposition":"engineering verified, historical admission held",
+ "phase1_intact":10,
+ "passive_examples_reproduced":16,
+ "passive_journals":8,
+ "passive_values":3984,
+ "tests":{"existing":51,"tactical":33,"measurement":11,"passed":95,"failed":0},
+ "development":{"runs":2,"identical_diagnostics":true,"traces_per_run":32,
+ "matched_per_run":32,"valuation_cross_checks_per_run":40032,
+ "primary_and_B10_base_orders_cross_checked":48,"js_comparisons":783},
+ "bootstrap_synthetic":{"blocks":[6,12,24],"replicates_per_block":9999,"batch_max":250},
+ "post_2010_historical_tactical_runs":0,
+ "vintage_certified":false,
+ "phase5_authorized":false
+}
