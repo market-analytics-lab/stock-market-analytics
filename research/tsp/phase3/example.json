@@ -1,0 +1,9 @@
+{
+  "initial":"1000",
+  "salary":"20000",
+  "rate":10,
+  "cases":{
+    "illustration":{"year":2021,"end":"2022-12-30","ledger":true},
+    "without_flows":{"year":2021,"end":"2022-12-30","no_flow":true}
+  }
+}

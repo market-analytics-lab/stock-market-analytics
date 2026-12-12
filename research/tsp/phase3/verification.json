@@ -1,0 +1,19 @@
+{
+ "scope":"conditional passive accounting only",
+ "phase1_hashes":10,
+ "unit_tests_passed":51,
+ "phase2_existing_tests":16,
+ "additional_tests":35,
+ "annual_checks_passed":124,
+ "month_checks_passed":35,
+ "max_absolute_error_percentage_points":0.004949,
+ "private_cases":15,
+ "private_replays_per_execution":107,
+ "independent_executions":2,
+ "identical_output_files":55,
+ "independently_repriced_ledgers":37,
+ "independently_repriced_valuations":97632,
+ "public_example_replays":16,
+ "actual_execution_certified":false,
+ "tactical_trials":0
+}
