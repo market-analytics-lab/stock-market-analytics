@@ -1,0 +1,144 @@
+{
+  "namespace": "HUMAN",
+  "cutoff": "2010-12-31",
+  "versions": [
+    {
+      "commit": "a7c612dfa0d932d2a648487f7c41d7f4099b457a",
+      "committed": "2026-11-20T15:58:13-06:00",
+      "rows": 0,
+      "duplicate_dates": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    {
+      "commit": "b2698193ac7b474b7a20cc5fb1837c94e4254381",
+      "committed": "2026-11-23T05:47:55-06:00",
+      "rows": 54,
+      "duplicate_dates": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    {
+      "commit": "690ef7d031e3c2c61dd15e7a6ab065656870986a",
+      "committed": "2026-11-23T06:04:54-06:00",
+      "rows": 68,
+      "duplicate_dates": 0,
+      "removed": 0,
+      "changed": 0
+    }
+  ],
+  "first_source_appearance": {
+    "b269819": 54,
+    "690ef7d": 14
+  },
+  "bounds": [
+    "1997-02-18",
+    "2010-11-16"
+  ],
+  "counts": {
+    "dH": 23,
+    "dL": 23,
+    "JH": 9,
+    "JL": 9,
+    "RH": 2,
+    "RL": 2
+  },
+  "windows": [
+    {
+      "rule": 1,
+      "anchor": "dH",
+      "target": "dL",
+      "start": 8,
+      "end": 10,
+      "anchors": 23,
+      "verified": 0,
+      "unknown": 23,
+      "right_censored": 0,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    },
+    {
+      "rule": 2,
+      "anchor": "dH",
+      "target": "dL",
+      "start": 22,
+      "end": 35,
+      "anchors": 23,
+      "verified": 0,
+      "unknown": 23,
+      "right_censored": 0,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    },
+    {
+      "rule": 3,
+      "anchor": "dL",
+      "target": "JH",
+      "start": 20,
+      "end": 25,
+      "anchors": 23,
+      "verified": 0,
+      "unknown": 23,
+      "right_censored": 0,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    },
+    {
+      "rule": 4,
+      "anchor": "dL",
+      "target": "JH",
+      "start": 40,
+      "end": 68,
+      "anchors": 23,
+      "verified": 0,
+      "unknown": 23,
+      "right_censored": 1,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    },
+    {
+      "rule": 5,
+      "anchor": "JH",
+      "target": "JL",
+      "start": 48,
+      "end": 62,
+      "anchors": 9,
+      "verified": 0,
+      "unknown": 9,
+      "right_censored": 0,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    },
+    {
+      "rule": 6,
+      "anchor": "JL",
+      "target": "dH",
+      "start": 60,
+      "end": 68,
+      "anchors": 9,
+      "verified": 0,
+      "unknown": 9,
+      "right_censored": 0,
+      "full": null,
+      "partial": null,
+      "expired": null,
+      "sessions": null,
+      "slots": null
+    }
+  ]
+}
