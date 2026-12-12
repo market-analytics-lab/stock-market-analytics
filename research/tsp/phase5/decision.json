@@ -1,0 +1,19 @@
+{
+  "date":"2026-12-12",
+  "lock":"fa2d828ff858b7e053a6a0ff3b84738dc3006f48",
+  "historical_tactical_runs":0,
+  "historical_scoring":false,
+  "pre_outcome_reasons":["no contemporaneous SPX vintage chain","no admitted historical execution and evaluation adapter","P2 direction cannot be guaranteed"],
+  "B10":"unavailable",
+  "P1":"unavailable",
+  "P2":"unavailable",
+  "P3":"unavailable",
+  "advancements":[],
+  "empirical_rejections":[],
+  "historical_pvalues":null,
+  "historical_episodes":null,
+  "historical_exclusions":[],
+  "family_placeholders":{"P1":1,"P2":1,"P3":1},
+  "W_ten_year_claim":"inconclusive",
+  "phase6":false
+}

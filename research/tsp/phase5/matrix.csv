@@ -1,0 +1,18 @@
+requirement,affected,evidence,disposition,remaining,action
+integrity,all,10 and 55 checks plus 95 tests and development match,pass,none,verify each release
+SPX vintage,B10 P1 P2 P3 and variants,S1 S2 archive one corrected extract,block scoring,first-publication values and revision stamps unavailable,validate decision prefixes and delayed or missing releases
+NAV availability,weight-dependent instructions especially P2,T1 daily CSV no publication times,block exact execution,holdings as known before submission unverified,obtain date stamped NAV and order receipts
+exchange calendar,all,C1 date-only reconstruction 4001 sessions,conditional,early hours from schedules cannot certify channel access,keep shortened sessions and extraordinary closure register
+pricing,all,T1 3969 valuation dates and 32 exceptions,pass dates,participant access not implied,no filling skipped dates
+account access,B10 P1 P2 P3 calendar annual mixes,T2 May 2022 outage and GAO,conditional,account-specific reopening and queue time unknown,blackout plus Jun 1 vs Jun 6 and pending review
+legacy timing,B10 P1 P2 P3 calendar annual mixes,T3 2012 CFR and 2010 amendment,conditional,usual posting not guaranteed,extra 1 and 3 days and missed instruction
+modern timing,B10 P1 P2 P3 calendar annual mixes,T4 2022 rule and 2025 CFR,conditional,session order and actual effectiveness,reverse order and election lag
+payroll and agency,all funded arms,T5 legacy payroll model and limits,conditional,actual schedule and pay receipt,alternate Friday plus 1 and 3 days and no flows
+reserve monotonicity,P2 and both stresses,T3 T4 and synthetic reversal,block P2 scoring,aggregate buy cannot be assured for whole-account target,retain complete path unavailable and never drop adverse fills
+inflation,real wealth and real gains,I1 CPIAUCNS 191 levels 1 gap,partial endpoint,October 2025 missing,withhold affected real quantities without filling
+ten year evidence,P1 wealth check and P2 P3 W,V1 72 potential windows one disjoint,block W advancement,median prohibited,counts and ranges only
+power,P1 P2 P3,V1 potential 191 months 15.92 blocks,claim only,activation and dependence unknown,minimum five activated episodes and leave one out
+scoring infrastructure,all paired scores,V1 synthetic harness only,block scoring,no approved historical adapter or as-of contract,independent review and freeze before opening
+passive reference,B100 BG B80 B60 B50 BL B80-flow C-flow calendar,T1 phase3 examples and new synthetic controls,descriptive only,paired tactical result unavailable,retain identical flows and no-flow checks
+L2065,L2065,T1 actual inception July 2020,limited comparator,unavailable at common opening,only common post-launch comparisons
+savings,S1 and staircase,V1 separate protocols,deferred,no authority to tune or pool,check fixed budgets and lost match separately
