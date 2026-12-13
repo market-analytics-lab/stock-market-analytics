@@ -1,15 +1,15 @@
-# C04 checkpoint • Phase 6D
+# Track B pilot checkpoint
 
-Branch research/tsp-strategic-allocation. [C03 checkpoint](https://github.com/market-analytics-lab/stock-market-analytics/blob/c3a636f/CHECKPOINT.md). Design 340ebc90b65f4540715a12bf07eed3cf3b4ea813, implementation 45650749c1979a6c2ea82862f416f988ce2e95f8, findings d62ec5165d8075da5f9b5f8a638bcf865b260545. Immediate child updating this file is the checkpoint.
+Branch research/tsp-strategic-allocation. [Previous C04 checkpoint](https://github.com/market-analytics-lab/stock-market-analytics/blob/f8d54c3/CHECKPOINT.md). Design deacb4b, implementation bd21233, audited correction ec4b4d9, findings 38a7975. Immediate child recording this file is the checkpoint.
 
-[Report and reproduction](research/tsp/phase6d/README.md) · [Design](research/tsp/phase6d/DESIGN.md) · [Results](research/tsp/phase6d/results.json) · [Pilot readiness](research/tsp/phase6d/PILOT.md)
+[Reproduction and limitations](research/tsp/pilot/README.md) · [Design](research/tsp/pilot/DESIGN.md) · [Diagnostics](research/tsp/pilot/results.json) · [Inference](research/tsp/pilot/inference.json)
 
-166 inherited and 17 new tests passed. 136 checksum entries matched. Actual private C/G, modeled fills 2006–2010 only. 11 exits, 11 restorations, 3 connected parent clusters. Three downside hits, seven C wins after restoration. Gains concentrated in one crisis. Descriptive only. C02/C03 arms unavailable. Strict hold remains. Track B and C05 not run.
+2006–2010 only. 189 tests passed. No advancement. B10 and P1 terminal leads reverse without their main crisis defense. BR3 lagged, P3 slight gain conditional on deposits. E only. Leave A held, 2011 onward sealed and C01–04 unpromoted. No workflow, private ledger release or live instructions.
 
-## Track B pilot prompt
-
-Continue only the Track B practical historical pilot on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Verify d62ec51, manifests and 183 tests. Read CHECKPOINT.md, phase6d/PILOT.md, phase5r/B.md and OPERATIONS.md. Freeze the B trial ledger, assumptions and admission decisions before outcomes. Build an isolated controller with 0/1/2/3-session delays, parity and adverse-fill tests. Audit private NAVs, SPX warm-up and independent corroboration, legacy access, payroll and matched flows. Rehearse synthetic orders first. Run only admitted 2006–2010 comparisons from the December 30, 2005 close with physically clipped inputs. Include B10-E, P1-E, P3-E, BR3 if feasible, registered controls, stresses, restarts and five-slot inference. Preserve signed sales and unavailable BR1/BR2 slots. Report conditional evidence only. No sealed data, Track A changes, C05, optimization, paid resources or deployment. Commit on the research branch, update the checkpoint, deliver reproducible results and a detailed PDF, then stop.
-
-## C05 prompt for a separate future assignment
+## Recommended C05 prompt
 
 Continue only C05 price/time symmetry and historical analogs on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read the latest checkpoint, verify manifests and tests, and preserve phase5r/C.md. Freeze the endpoint, gates, baselines, distance definitions and trial family before outcomes. Use synthetic tests then physically clipped development data through December 31, 2010 only. Use confirmed legs, one duration ratio and one absolute log-amplitude ratio. Flag zero denominators. Compare standardized 63-session prefixes by Euclidean distance and constrained DTW with a five-session Sakoe–Chiba band. Require five mature neighbors from separate episodes with nonoverlapping outcomes, earlier-date tie breaks, amplitude ablation and equal-complexity lag and price controls. Enforce chronological maturity, clustering, support and Holm safeguards. No future alignment, tactical scoring, sealed data, optimization, paid resources, C06 or deployment. Commit only on the research branch, update the checkpoint, provide reproducible findings and a detailed PDF, then stop.
+
+## Separate BP1 option
+
+Continue only BP1 feasibility on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read CHECKPOINT.md and phase5r/OPERATIONS.md, verify releases and tests, freeze civilian FERS payroll, caps, lead times, finite reserves and equal annual budgets before outcomes. Implement the registered backwards feasibility planner and steady comparator on synthetic fixtures first. Preserve full matching, report all infeasible schedules, separate principal from timing and keep S1 and staircase unchanged. No historical scoring, sealed data, optimization for returns, paid resources, deployment or other studies. Commit tests and findings on this branch, update the checkpoint, provide a detailed PDF and stop.
