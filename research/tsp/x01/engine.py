@@ -150,5 +150,5 @@ def episodes(d,book,v,eq,start,end,me):
              false_exit=down>-.10 if down is not None else None,
              premature=early<=-.10 if early is not None else None,low=d[bottom],
              recovery_to_fill=eq[j]/eq[bottom]-1 if z else None,lag_sessions=j-bottom if z else None,
-             avoided_log=(y-x)[x<0].sum(),missed_log=(x-y)[x>0].sum(),net_log=(y-x).sum()))
+             avoided_log=(y-x)[x<0].sum(),missed_log=(x-y)[x>0].sum(),flat_log=(y-x)[x==0].sum(),net_log=(y-x).sum()))
     return rows,groups

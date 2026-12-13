@@ -98,3 +98,7 @@ class Checks(unittest.TestCase):
             m=inference(np.tile([1.,0.,-.2,.2],(20,1)),12,Path(tmp)/'z')
             self.assertEqual(m['holm'],[.0002,1.])
             np.testing.assert_allclose(m['floor'],[-.2,.2])
+
+    def test_flat(self):
+        rows,_=episodes(self.d,[(1,2,0,.8),(4,5,1,1)],np.arange(1,13.),np.ones(12),0,11,[0,5,11])
+        self.assertEqual(rows[0]['flat_log'],rows[0]['net_log'])
