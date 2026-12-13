@@ -60,13 +60,36 @@ def forward(r,sd,prior=.5,keep=True):
     return loglike,prior,np.asarray(probs)
 
 
+def objective(a,u):
+    """Negative mean forward log likelihood on RMS-scaled returns and its gradient."""
+    lo,hi=a.tolist()
+    v=u*u
+    ratio=hi/lo*np.exp(-.5*v*(lo**-2-hi**-2))
+    val=-len(u)*math.log(hi*math.sqrt(2*math.pi))-.5*v.sum()/hi**2
+    p=.5
+    dl=dh=gl=0.
+    gh=float(v.sum()/hi**3-len(u)/hi)
+    for z,l,h in zip(ratio.tolist(),(ratio*(v/lo**3-1/lo)).tolist(),
+                     (ratio*(1/hi-v/hi**3)).tolist()):
+        q=.05+.9*p
+        w=q+(1-q)*z
+        a1=(.9*dl*(1-z)+(1-q)*l)/w
+        a2=(.9*dh*(1-z)+(1-q)*h)/w
+        val+=math.log(w)
+        gl+=a1
+        gh+=a2
+        p=q/w
+        dl=.9*dl/w-p*a1
+        dh=.9*dh/w-p*a2
+    return -val/len(u),-np.array([gl,gh])/len(u)
+
+
 def fit(train):
     rms=np.sqrt(np.mean(train**2))
     if len(train)<252 or not rms>0:raise ValueError('fit history')
-    def obj(a):
-        return -forward(train,a*rms,keep=False)[0]/len(train)
+
     bounds=[(.1,1.),(1.0001,10.)]
-    m=minimize(obj,[.7,1.7],method='L-BFGS-B',bounds=bounds,
+    m=minimize(objective,[.7,1.7],jac=True,args=(train/rms,),method='L-BFGS-B',bounds=bounds,
                options=dict(ftol=1e-12,gtol=1e-8,maxiter=100))
     if not m.success:raise ArithmeticError(m.message)
     sd=m.x*rms

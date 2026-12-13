@@ -143,3 +143,12 @@ class Test06(unittest.TestCase):
     def test_admission(self):
         with self.assertRaises(ValueError):load(b"2011-01-01,1")
         with self.assertRaises(ValueError):run(b"",Path("."))
+
+    def test_likelihood_gradient(self):
+        from scales import objective
+        u=np.random.default_rng(12).normal(size=500)
+        a=np.array([.7,1.7])
+        def f(x):return -forward(u,x)[0]/len(u)
+        v,g=objective(a,u)
+        self.assertAlmostEqual(v,f(a))
+        np.testing.assert_allclose(g,[(f(a+h)-f(a-h))/2e-5 for h in np.eye(2)*1e-5],atol=1e-8)
