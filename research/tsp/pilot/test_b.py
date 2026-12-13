@@ -25,3 +25,14 @@ class Pilot(unittest.TestCase):
     def test_held(self):
         d,n=example()
         with self.assertRaises(ValueError): replay('P2',frames(d),n,d,100)
+    def test_missed(self):
+        d,n=example()
+        f=Frame(d[1],D(89),D(100),False,False,(),())
+        r=replay('BR3',{d[1]:f,d[2]:replace(f,day=d[2])},n,d,100,miss='first')
+        self.assertEqual([o.at[:10] for o in r['orders']],[d[3]])
+    def test_lags(self):
+        d,n=example()
+        f=Frame(d[1],D(89),D(100),False,False,(),())
+        for i in range(4):
+            r=replay('BR3',{d[1]:f},n,d,100,lag=i)
+            self.assertEqual(r['events'][0]['day'],d[2+i])

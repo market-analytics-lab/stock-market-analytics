@@ -151,6 +151,7 @@ def run(folder,config,out):
         for bp in [-5,-1,1,5]:
             variants[key+str(bp)]={}
     for case,opts in variants.items():
+        print(case,flush=True)
         use=fs
         pays=pay
         if case=='publication':

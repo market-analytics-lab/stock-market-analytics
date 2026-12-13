@@ -48,9 +48,9 @@ def _run(arm, signals, nav, sessions, initial, pays=(), *, lag=0, deposits_first
                     o=Order(day+'T10:00',kind,mix(p),known=known+'T20:00')
                     post,status=posting(o,sessions,lag,reopen)
                     if day==miss or (miss=='first' and not orders and not any(a[0]=='missed' for t in trace for a in t['actions'])) or (restricted and kind=='allocate' and '2008-04-01'<=day<'2008-05-01'):
-                        if day!=miss:
+                        if miss!='first' and day!=miss:
                             orders.append(o)
-                        actions.append(('missed' if day==miss else 'mail-only',kind,p))
+                        actions.append(('missed' if miss=='first' or day==miss else 'mail-only',kind,p))
                         if kind=='allocate':
                             outcome(state,reason,p,False,ep)
                         continue
@@ -103,7 +103,7 @@ def _run(arm, signals, nav, sessions, initial, pays=(), *, lag=0, deposits_first
                     status='posted'
                     delta=sum(changes.values())
                     if reason=='deploy' and delta < -eps:
-                        actions.append(('signed-sale',kind,p))
+                        actions.append(('signed-sale','allocate',p))
                     turned=abs(delta)
                     pct=turned/total()
                     for k,v in changes.items():
