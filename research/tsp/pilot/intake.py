@@ -4,6 +4,7 @@ from tsp_research.cli import check
 def intake(folder):
     spx,private=folder/'spx',folder/'nav'
     _,_,meta=load(spx,private)
+    assert meta["nav_hash"]==json.loads((ROOT/"phase6d/results.json").read_text())["coverage"]["nav_hash"]
     quotes=prices(private.read_bytes())[0]
     nav={d:{k:v[k] for k in (C,G,'L 2040')} for d,v in quotes.items() if d>=START}
     ends={s[:4]:s for s in nav}

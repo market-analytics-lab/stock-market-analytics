@@ -51,6 +51,7 @@ def main(folder,config,out):
                 groups.setdefault(g,[]).append(score[i])
             strata.append(dict(arm=k,start=d,prior_depth=depth,prior_vol=vol,prior_12m=mom,score=score[i]))
         ts=trades(r,nav)
+        assert sorted((t["request"],t["post"]) for t in ts if t["kind"]=="elect")==sorted((e["election"],x["day"]) for x in r["daily"] for e in x["requests"] if "election" in e)
         spans=[]
         for t in ts:
             if k=='B10' and t['kind']=='elect':continue
@@ -112,6 +113,10 @@ def main(folder,config,out):
                     assert abs(score.mean()-record['effect'][['P1','BR3','P3'].index(k)])<1e-12
                 for i,p in enumerate(sorted(record['raw'])):
                     assert abs(sorted(record['holm'])[i]-min(1,max((5-j)*x for j,x in enumerate(sorted(record['raw'])[:i+1]))))<1e-12
+    tickets=read("orders")
+    for t in tickets:
+        if t["kind"]=="elect":t["status"]="effective"
+    csvout(out/"transactions.csv",tickets)
     csvout(out/'episodes.csv',rows)
     csvout(out/'strata.csv',strata)
     (out/'audit.json').write_text(json.dumps(summary,indent=2))
