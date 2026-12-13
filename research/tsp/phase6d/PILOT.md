@@ -1,0 +1,14 @@
+# Track B readiness • assessment only
+
+[Protocol B](../phase5r/B.md) and [operations](../phase5r/OPERATIONS.md) govern. Ready to implement and rehearse, not yet ready for a complete historical trial. C04 is an exposed development study. Do not reuse its outcomes to choose parameters. No Track A release.
+
+|Component|Evidence and next requirement|
+|---|---|
+|Inputs|Private hash matches. Annual C/G checks and 2006–10 pricing calendar pass. Reuse adapters, source manifests, independent controller and calendar. Audit all additional holdings, payroll, L2040 controls and references. Verify SPX peak history from 1957 for drawdown arms, review independent close overlap and log discrepancies. The single finalized composite cannot demonstrate original vintages. Scope any unauditable action as conditional or unavailable.|
+|Clock|Phase 3 scheduler and ledger support +2 (synthetic C04 order verified). The frozen tactical replay explicitly accepts only 0/1/3. Build an isolated B adapter with parity at ordinary, +1 and +3 and dedicated +2 tests. Separate delayed publication, older marks, omitted bar, missed request, correction, reversed processing, account access and pricing. Validate legacy elections and April 2008 restriction stress.|
+|Policies|Reuse P1-E, B10-E comparator and P3-E definitions under B assumptions. Keep matched B80, B80-flow, always-C deposits, annual static mixes, C/G and L2040. No L2065. Implement BR3 separately as a legacy whole-account percentage policy after early-era review. 90/100 C targets, registered crossing and reset logic, signed trades, negative fills retained, drift and shortfall logged. The existing BR3 synthetic ticket is not a historical controller. No finding about BR3 returns.|
+|Unavailable|BR1 and BR2 use modern source-fraction/dollar forms and cannot operate in this pilot. Keep unavailable Holm slots. Original P2 buy-only problem remains. S1, staircase and BP1 are separate. No C02/C03 strategy inputs.|
+|Accounting|Ledger has precise shares, cash flow and cap/match logic. Verify equal payroll IDs, salary calendar, alternate Friday, 26/27 checks, posting delays, no-flow control, terminal receivables and legacy routing. Rehearse blocked orders and preserve adverse paths.|
+|Robustness|Freeze ±1/5 bp input perturbations and 0/5/10 bp one-way cost stresses, exposure-matched static control using training history only, fresh 12/36/60-month starts, episode effects and censored counts. Reuse joint inference primitives. B five-slot Holm family, overlapping versus disjoint counts and 9,999 paired stationary draws at 12/6/24 months. Sixty months gives only five expected primary blocks. Robust R status is unavailable. At best conditional E. Verify all gates before historical computation.|
+
+Independent C05 remains separate. Preserve symmetry and analog questions unchanged. No backcast of modern operations or sealed data use.

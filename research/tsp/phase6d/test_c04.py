@@ -107,3 +107,11 @@ class Clocks(unittest.TestCase):
 
     def test_repeat(self):
         self.assertEqual(study(self.n,frames(self.d)),study(self.n,frames(self.d)))
+
+    def test_ledger_two_sessions(self):
+        from tsp_research.ledger import simulate
+        o=Order(self.d[4]+'T10:00','allocate',{G:100},known=self.d[3]+'T20:00')
+        r=simulate(self.n,self.d,100,{C:100},[],[o],lag=2)
+        self.assertEqual(r['events'][0]['day'],self.d[6])
+        self.assertEqual(r['events'][0]['status'],'posted')
+        self.assertEqual(r['balance'],100)
