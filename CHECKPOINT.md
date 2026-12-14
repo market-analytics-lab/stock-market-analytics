@@ -1,11 +1,11 @@
-# BP1 • Synthetic contribution pacing checkpoint
+# C07 • Candlestick sequences and phase
 
-Research branch research/tsp-strategic-allocation. [C06 checkpoint](https://github.com/market-analytics-lab/stock-market-analytics/blob/79e45ce/CHECKPOINT.md). BP1 design 762ad1798206b44e0dfb0710e77adc71bb72508e, implementation c73434ee2fa3438ea51c8706f5072454250aebcc, findings 1b2fa1d1b3f8b9ac8f6efe5f20eda27046eec4ae. Direct child updating this file is the checkpoint.
+Branch research/tsp-strategic-allocation. [Previous BP1](https://github.com/market-analytics-lab/stock-market-analytics/blob/1a6821a/CHECKPOINT.md). Frozen design 4b6f2f788af0a6e06e4d070c9b2f72cd03fb8c1a, implementation 69c79a1f58c08fd98cd5173a23fd52da04707ad3, findings cc7fcd17c173063d5b75561321a021f34cd9517d. Direct child updating this checkpoint records the handoff.
 
-[Findings, sources, replay and future BP2 proposal](research/tsp/bp1/README.md) • [Design](research/tsp/bp1/DESIGN.md) • [Results](research/tsp/bp1/results.csv)
+[Research and commands](research/tsp/phase6g/README.md) · [Trial ledger](research/tsp/phase6g/trials.csv) · [Proposals only](research/tsp/phase6g/NEXT.md)
 
-259 tests passed, 188 manifest entries checked. 938 synthetic checks. 12/16 matched cases feasible, 4 failed. Staircase lost $420 versus full match in both paced limit arms. Late catch-up can require a 40% deduction. No return test, live election, sealed evaluation or strategy promotion. All prior tracks preserved. Stop.
+275 tests passed. 205 hashes verified. No era had independent OHL validation. 1,373 unlinked G-R-G archive counts only. Eight comparisons unavailable, four close-only comparisons did not improve Brier across 2,607 mature observations and 42 groups. No advancement. Finalized SPX levels have unresolved discrepancies. Sealed tactical history, previous releases, HUMAN annotations and dashboard unchanged. No next study started.
 
-## C07
+## AX1 continuation
 
-Continue only C07 on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read CHECKPOINT.md and research/tsp/phase5r/C.md, verify manifests and 259 tests. Use only physically clipped development data through 2010. Audit genuine daily OHLC and exclude placeholder wicks before scoring. Freeze one original three-bar sequence, signed spacings, causal phase, three-session target, support, baselines, ablation and multiplicity before outcomes. Respect pivot confirmation delays. Test shape, phase and their single interaction chronologically where supported. Preserve negative results. No mining, sealed evaluation, portfolio tests, other studies or deployment. Commit design, implementation, findings and checkpoint on this branch. Deliver tests, PDF and aggregate CSV, then stop.
+Continue only AX1 on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read CHECKPOINT.md, research/tsp/phase6f/FUTURE.md, phase6g/NEXT.md and X01. Verify 275 tests, releases and X01 data receipts. Freeze the two 63-session clocks, support, costs, metrics and trial family before scoring. Use only admitted X01 proxies through 2010. Reproduce fixed Fabian events and B10 controls, describe exit severity and missed upside, and test one reentry extension against conventional predictors with mature chronological training and cluster-aware inference. Retain failures. No new trading policy, TSP scoring, sealed history, BP2, optimization or deployment. Commit design, implementation, findings and checkpoint on this branch. Deliver tests, PDF, aggregate and event CSVs, then stop.
