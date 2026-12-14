@@ -1,0 +1,25 @@
+{
+  "n": 2607,
+  "up": 1429,
+  "cycles": 42,
+  "counts": [
+    42,
+    42,
+    41,
+    42,
+    41,
+    23,
+    42,
+    31
+  ],
+  "cell_sizes": [
+    448,
+    57,
+    1801,
+    301
+  ],
+  "lag_cycles": 36,
+  "admitted_shapes": 0,
+  "issued": 2608,
+  "censored": 1
+}

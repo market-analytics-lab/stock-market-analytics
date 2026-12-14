@@ -1,0 +1,20 @@
+{
+  "sessions": 13553,
+  "duplicate": 0,
+  "invalid": 0,
+  "first": "1957-03-04",
+  "last": "2010-12-31",
+  "max_calendar_gap": 7,
+  "first_check": "1975-01-02",
+  "common": 9085,
+  "exact": 8877,
+  "within_cent": 8982,
+  "max_delta": "31.090000",
+  "max_day": "2000-12-22",
+  "archive_only": [
+    "1999-12-31"
+  ],
+  "check_only": [
+    "1985-09-27"
+  ]
+}
