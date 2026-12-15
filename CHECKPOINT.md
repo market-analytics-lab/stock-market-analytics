@@ -1,8 +1,7 @@
-# BP2 • Synthetic contribution pacing
-Branch research/tsp-strategic-allocation. [Prior AX1 checkpoint](https://github.com/market-analytics-lab/stock-market-analytics/blob/458aee1/CHECKPOINT.md). Design fba8dcb, implementation 425591f, findings 470e861. Direct child is checkpoint.
-[Commands and findings](research/tsp/bp2/README.md) · [Evidence and proposals](research/tsp/bp2/NEXT.md)
+# PV1 • Offline rehearsal
+Branch research/tsp-strategic-allocation. [Prior BP2](https://github.com/market-analytics-lab/stock-market-analytics/blob/73c2101/CHECKPOINT.md). Design 38b9e01, implementation df137bd, findings ba1a21a, checkpoint direct child.
+[Instructions](research/tsp/pv1/README.md) · [Rehearsal](research/tsp/pv1/summary.json) · [Registry and proposals](research/tsp/pv1/NEXT.md)
 
-301 tests passed and 224 hashes verified. Full match and exact funding in 13 percentage and 14 dollar triples. Half reduced peak vs BP1 in 15/27 but never beat steady on peak. No market evidence, sealed access, changes to original methods or deployment. Track A held.
-
+319 tests passed and 232 checksums verified. 527 main and 301 gap records. Three mature synthetic labels, two pending and ten censored. No real forecasts or advancement. No site, workflow or sealed evaluation change.
 ## Exact continuation
-Continue PV1 only on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read CHECKPOINT.md, research/tsp/bp2/NEXT.md and the AX1 evidence registry. Verify 224 hashes and 301 tests. Freeze a prospective paper journal design for unchanged B10 and Fabian rules. Independently verify signal states, timestamps, revision handling, abstention, modeled fills, fixed predictions, maturity and grouped uncertainty using synthetic fixtures only. Commit design, rehearsal, findings and checkpoint. Deliver a PDF, sample journal and exact handoff. Do not launch collection, deploy workflows, access sealed history, score market-linked contributions, optimize or trade. Stop after offline verification.
+Continue PV2 only on market-analytics-lab/stock-market-analytics, branch research/tsp-strategic-allocation. Read CHECKPOINT.md and research/tsp/pv1. Verify 232 checksums and 319 tests. Freeze and rehearse offline journal recovery and independent verification using synthetic fixtures only. Test external tip anchoring, rollback, torn writes, duplicate jobs, skipped deadlines, calendar exceptions, version isolation and missing fills. Preserve original logs, abstentions and all prior evidence gates. Commit design, implementation, findings and checkpoint. Deliver a PDF, recovery fixtures and exact handoff. No collection, deployment, sealed history, strategy scoring or trading. Stop after the offline audit.
