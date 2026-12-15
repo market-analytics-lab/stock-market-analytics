@@ -1,0 +1,61 @@
+{
+  "tip": "9882d8e3fe1acdc531e979be6fe955fe11e280597b3f4c06b9aabe9adb523db7",
+  "counts": {
+    "receipt": 397,
+    "signal": 121,
+    "verification": 3,
+    "paper": 5
+  },
+  "clocks": {
+    "B10/v1/2008-10-31": "pending",
+    "P1/v1/2008-11-07": "pending",
+    "P1/v1/2008-11-14": "pending",
+    "P1/v1/2009-04-10": "pending",
+    "P1/v2/2009-04-10": "pending",
+    "P1/v1/2009-04-17": "censored",
+    "P1/v2/2009-04-17": "censored",
+    "B10/v1/2009-04-30": "censored",
+    "B10/v2/2009-04-30": "censored",
+    "P1/v1/2009-06-12": "censored",
+    "P1/v2/2009-06-12": "censored",
+    "P1/v1/2009-06-19": "censored",
+    "P1/v2/2009-06-19": "censored",
+    "B10/v1/2009-06-30": "censored",
+    "B10/v2/2009-06-30": "censored"
+  },
+  "verified": {
+    "B10/v1/2008-10-31": "mature",
+    "P1/v1/2008-11-07": "mature",
+    "P1/v1/2008-11-14": "mature"
+  },
+  "support": {
+    "P1-exit": {
+      "groups": 1,
+      "class_groups": [
+        1,
+        0
+      ],
+      "minimum_met": false,
+      "inference": false
+    },
+    "P1-review": {
+      "groups": 1,
+      "class_groups": [
+        0,
+        1
+      ],
+      "minimum_met": false,
+      "inference": false
+    },
+    "B10-exit": {
+      "groups": 1,
+      "class_groups": [
+        1,
+        0
+      ],
+      "minimum_met": false,
+      "inference": false
+    }
+  },
+  "gap_tip": "d5a01f7f201c4690aa21cb985aff57e11f438bb87b30bb95ea526cd07d6f65f1"
+}
