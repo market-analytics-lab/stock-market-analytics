@@ -1,0 +1,42 @@
+{
+  "mode": "synthetic",
+  "passed": [
+    "test_pv2.Jobs.test_calendar",
+    "test_pv2.Jobs.test_conflict_freeze",
+    "test_pv2.Jobs.test_deadline",
+    "test_pv2.Jobs.test_inherited",
+    "test_pv2.Jobs.test_missing_fill",
+    "test_pv2.Jobs.test_provider",
+    "test_pv2.Jobs.test_restart",
+    "test_pv2.Jobs.test_retry",
+    "test_pv2.Jobs.test_revision",
+    "test_pv2.Jobs.test_successor",
+    "test_pv2.Recovery.test_checkpoint_failure",
+    "test_pv2.Recovery.test_delete",
+    "test_pv2.Recovery.test_edit",
+    "test_pv2.Recovery.test_garbage",
+    "test_pv2.Recovery.test_inconsistent",
+    "test_pv2.Recovery.test_independent",
+    "test_pv2.Recovery.test_kill",
+    "test_pv2.Recovery.test_missing_seal",
+    "test_pv2.Recovery.test_partial_append",
+    "test_pv2.Recovery.test_pin",
+    "test_pv2.Recovery.test_rehashed",
+    "test_pv2.Recovery.test_reorder",
+    "test_pv2.Recovery.test_replace",
+    "test_pv2.Recovery.test_rollback",
+    "test_pv2.Recovery.test_storage_error",
+    "test_pv2.Recovery.test_torn",
+    "test_pv2.Recovery.test_uncommitted"
+  ],
+  "errors": [],
+  "operational": false,
+  "genuine_forecasts": 0,
+  "recovery": {
+    "suspect": "5ca2dcb802b15bfe7f22cb1faf43aee1e49e928b6cbe40a9638c7c552dca6f6f",
+    "restored": "5dbb678a103b131ca1a001cde6958a2141bf9ba28f8cd769ca0ba2a484ebbf72",
+    "rows": 3,
+    "tip": "464b7ac9053a7693501d757bd4ecc0341aebea0803905a68ccb96981ae092a53"
+  },
+  "pin": "2824a21f574d318c726b0dbca5d67dddbae514efb33905cb7ed4fbda92c119f8"
+}
