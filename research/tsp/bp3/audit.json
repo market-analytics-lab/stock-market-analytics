@@ -1,0 +1,115 @@
+{
+  "admission": {
+    "aligned": 13553,
+    "checks": 10,
+    "days": 22229,
+    "ff": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+    "march_alternate_changed": 0,
+    "nav": 1251,
+    "nav_hash": "1c80adb976d01c613384e6c238caa91ce3caa35665262ef23b0e75c08fc4bdf4",
+    "pre_peak": "1946-05-29",
+    "spx": "3f878bd68182ca733fca6594a427c38cfa6ff2ab7b056b5ac7ef4cdb2ee93f64"
+  },
+  "failures": [],
+  "runs": {
+    "TSP-pct-0": {
+      "background": 1.3216094885137863e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": 1.3216094885137863e-11,
+      "top_share": 1.0
+    },
+    "TSP-pct-1": {
+      "background": 3.0468072509393096e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": 3.0468072509393096e-11,
+      "top_share": 1.0
+    },
+    "TSP-pct-2": {
+      "background": 1.8914647625933867e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": 1.8914647625933867e-11,
+      "top_share": 1.0
+    },
+    "TSP-usd-0": {
+      "background": -7.963762982399203e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": -7.963762982399203e-11,
+      "top_share": 1.0
+    },
+    "TSP-usd-1": {
+      "background": -6.272671271290164e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": -6.272671271290164e-11,
+      "top_share": 1.0
+    },
+    "TSP-usd-2": {
+      "background": -5.940137270954438e-11,
+      "complete": 0,
+      "groups": 1,
+      "inference": "descriptive",
+      "omit_two": -5.940137270954438e-11,
+      "top_share": 1.0
+    },
+    "proxy-pct-0": {
+      "background": -199525.4962468426,
+      "complete": 14,
+      "groups": 15,
+      "inference": {
+        "complete": 14,
+        "status": "withheld"
+      },
+      "omit_two": -195248.74915913696,
+      "top_share": 0.5968114430845621
+    },
+    "proxy-pct-1": {
+      "background": -199525.49624682043,
+      "complete": 14,
+      "groups": 15,
+      "inference": "descriptive",
+      "omit_two": -193792.16678731574,
+      "top_share": 0.5946229149675694
+    },
+    "proxy-pct-2": {
+      "background": -199525.49624683245,
+      "complete": 14,
+      "groups": 15,
+      "inference": "descriptive",
+      "omit_two": -192102.6944410318,
+      "top_share": 0.5825879715311432
+    },
+    "proxy-usd-0": {
+      "background": -198396.04437448888,
+      "complete": 14,
+      "groups": 15,
+      "inference": "descriptive",
+      "omit_two": -194149.30657042828,
+      "top_share": 0.5981156317799723
+    },
+    "proxy-usd-1": {
+      "background": -198396.0443744369,
+      "complete": 14,
+      "groups": 15,
+      "inference": "descriptive",
+      "omit_two": -192692.72419857726,
+      "top_share": 0.5940575192757537
+    },
+    "proxy-usd-2": {
+      "background": -198396.0443744319,
+      "complete": 14,
+      "groups": 15,
+      "inference": "descriptive",
+      "omit_two": -191001.32515065832,
+      "top_share": 0.5805991382668318
+    }
+  }
+}
