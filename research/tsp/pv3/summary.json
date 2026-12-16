@@ -1,0 +1,115 @@
+{
+  "authorized": false,
+  "corrections": [
+    "test lease expired before final fixture date, reacquired at last session",
+    "targeted sync injections by stage because scratch journal also calls fsync",
+    "refuse issue after a same-cutoff snapshot change"
+  ],
+  "deployment": "blocked",
+  "design": "96e446bf1f38c298c84d1ad81ec971a4faefab9a",
+  "evidence": {
+    "head_update_abort": "rollback verified",
+    "independent_checks": [
+      "sha256sum journal and manifest",
+      "39-week 3880/39 target 40",
+      "10-month 990/10 target 0",
+      "recovered bytes equal original"
+    ],
+    "injected_sync_errors": {
+      "directory.before_sync": "prior head verified",
+      "journal.before_sync": "prior head verified",
+      "manifest.before_sync": "prior head verified",
+      "parent.before_sync": "prior head verified"
+    },
+    "interrupted_issuance": "after provisional head, restart after cutoff recorded miss only",
+    "process_exits": {
+      "after_commit": "new head, old pin refused",
+      "backup": "prior head verified and retry succeeded",
+      "before_commit": "prior head verified and retry succeeded",
+      "begin": "prior head verified and retry succeeded",
+      "directory.after_sync": "prior head verified and retry succeeded",
+      "directory.before_sync": "prior head verified and retry succeeded",
+      "head": "prior head verified and retry succeeded",
+      "journal.after_sync": "prior head verified and retry succeeded",
+      "journal.before_sync": "prior head verified and retry succeeded",
+      "journal.partial": "prior head verified and retry succeeded",
+      "manifest.after_sync": "prior head verified and retry succeeded",
+      "manifest.before_sync": "prior head verified and retry succeeded",
+      "manifest.partial": "prior head verified and retry succeeded",
+      "parent.after_sync": "prior head verified and retry succeeded",
+      "parent.before_sync": "prior head verified and retry succeeded",
+      "renamed": "prior head verified and retry succeeded",
+      "reserved": "prior head verified and retry succeeded",
+      "validated": "prior head verified and retry succeeded"
+    },
+    "same_parent_race": {
+      "accepted": 1,
+      "processes": 2,
+      "refused": 1
+    },
+    "takeover": "epoch 1 refused after epoch 2 acquired"
+  },
+  "gates": {
+    "awaiting authorization": [
+      "private pilot, budget, notifications and collection"
+    ],
+    "failed": [],
+    "passed in an authorized operational environment": [],
+    "passed in offline testing": [
+      "atomic publication",
+      "guarded writer",
+      "deadline and calendar gate",
+      "recovery and corruption refusal",
+      "version and retry isolation"
+    ],
+    "unavailable": [
+      "independent custody and external pin",
+      "authorized source, terms, latency and revisions",
+      "production calendars and TSP eligibility",
+      "real clock, permissions, durability and restore qualification"
+    ]
+  },
+  "limits": "Local simulated custody, virtual seconds at transaction checks, cooperative OS trust. No power-loss or real-provider validation.",
+  "mode": "synthetic offline Linux",
+  "phase": "PV3",
+  "prospective_forecasts": 0,
+  "tests": {
+    "failed": 0,
+    "inherited_checksums": 240,
+    "inherited_separate_run": 346,
+    "passed_ids": [
+      "test_gate.Test.test_corruption",
+      "test_gate.Test.test_crash_boundaries",
+      "test_gate.Test.test_db_abort",
+      "test_gate.Test.test_expire",
+      "test_gate.Test.test_fsync",
+      "test_gate.Test.test_independent",
+      "test_gate.Test.test_invalid",
+      "test_gate.Test.test_missing",
+      "test_gate.Test.test_missing_db",
+      "test_gate.Test.test_no_latest",
+      "test_gate.Test.test_pin_rollback",
+      "test_gate.Test.test_race",
+      "test_gate.Test.test_retry",
+      "test_gate.Test.test_takeover",
+      "test_gate.Test.test_unapproved_suffix",
+      "test_gate.Timing.test_boundary",
+      "test_gate.Timing.test_changed",
+      "test_gate.Timing.test_conflict",
+      "test_gate.Timing.test_cutoff_change",
+      "test_gate.Timing.test_duplicate_fields",
+      "test_gate.Timing.test_history",
+      "test_gate.Timing.test_interrupted_issue",
+      "test_gate.Timing.test_late",
+      "test_gate.Timing.test_later_notice",
+      "test_gate.Timing.test_month",
+      "test_gate.Timing.test_no_successor",
+      "test_gate.Timing.test_publish_late",
+      "test_gate.Timing.test_scheduled_holiday",
+      "test_gate.Timing.test_skipped",
+      "test_gate.Timing.test_stale_partial"
+    ],
+    "pv3_passed": 30,
+    "skipped": 0
+  }
+}
